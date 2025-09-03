@@ -2,13 +2,14 @@
   "name": "mamadevops-com-client",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev -p 3090",
+    "dev": "next dev --turbo -p 3090",
     "build": "next build",
     "start": "next start",
     "pretty": "prettier --write .",
-    "lint": "next lint",
-    "lint:fix": "next lint --fix"
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "dependencies": {
     "@chakra-ui/icons": "^2.0.19",
@@ -17,10 +18,12 @@
     "@emotion/react": "^11.10.8",
     "@emotion/styled": "^11.10.8",
     "@reduxjs/toolkit": "^1.9.5",
-    "caniuse-lite": "",
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/xterm": "^5.5.0",
+    "caniuse-lite": "^1.0.30001739",
     "date-fns": "^2.30.0",
     "framer-motion": "^10.12.10",
-    "next": "^13.4.0",
+    "next": "^15.5.2",
     "react": "^18.2.0",
     "react-calendar": "^4.2.1",
     "react-device-detect": "^2.2.3",
@@ -29,9 +32,7 @@
     "react-markdown": "^8.0.7",
     "react-redux": "^8.0.5",
     "rehype-raw": "^6.1.1",
-    "ua-parser-js": "^1.0.35",
-    "xterm": "^5.2.1",
-    "xterm-addon-fit": "^0.7.0"
+    "ua-parser-js": "^1.0.35"
   },
   "devDependencies": {
     "@types/node": "^18.16.3",
@@ -39,14 +40,14 @@
     "@types/react-calendar": "^4.1.0",
     "@types/react-redux": "^7.1.25",
     "@types/ua-parser-js": "^0.7.36",
-    "@typescript-eslint/eslint-plugin": "^5.14.0",
-    "@typescript-eslint/parser": "^5.14.0",
-    "eslint": "<8.0.0",
-    "eslint-config-next": "^13.4.1",
-    "eslint-config-prettier": "^8.5.0",
-    "eslint-import-resolver-typescript": "^3.5.5",
-    "eslint-plugin-import": "^2.27.5",
-    "eslint-plugin-react": "^7.29.3",
+    "@typescript-eslint/eslint-plugin": "^8.42.0",
+    "@typescript-eslint/parser": "^8.42.0",
+    "eslint": "^9.34.0",
+    "eslint-config-next": "^15.5.2",
+    "eslint-config-prettier": "^9.1.2",
+    "eslint-import-resolver-typescript": "^3.10.1",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-react": "^7.37.5",
     "prettier": "^2.4.1",
     "typescript": "^5.0.4"
   }

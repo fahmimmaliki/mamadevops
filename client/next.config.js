@@ -1,5 +1,5 @@
 /** @type {import('next').NextConfig} */
-module.exports = {
+export default {
   async redirects() {
     return [
       {
@@ -8,8 +8,5 @@ module.exports = {
         permanent: true,
       },
     ];
-  },
-  experimental: {
-    appDir: false,
   },
 };
