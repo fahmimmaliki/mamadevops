@@ -1,14 +1,17 @@
 import { Flex, VStack, Text, Divider } from "@chakra-ui/react";
 import { useSelector } from "react-redux";
+import { lazy, Suspense } from "react";
 import height from "@/lib/height";
 import zIndex from "@/lib/zIndex";
 import { RootState } from "@/store";
 import { TaskbarState } from "@/store/taskbar";
 import { SettingsState } from "@/store/settings";
 import { useSystemMonitor } from "@/lib/system";
-import { CPUMonitor } from "./CPUMonitor";
-import { RAMMonitor } from "./RAMMonitor";
-import { NetworkMonitor } from "./NetworkMonitor";
+
+// Lazy load system monitor components
+const CPUMonitor = lazy(() => import("./CPUMonitor").then(module => ({ default: module.CPUMonitor })));
+const RAMMonitor = lazy(() => import("./RAMMonitor").then(module => ({ default: module.RAMMonitor })));
+const NetworkMonitor = lazy(() => import("./NetworkMonitor").then(module => ({ default: module.NetworkMonitor })));
 
 export function TaskbarSystemWidget() {
   const taskbarMenu = useSelector<RootState, TaskbarState["taskbarMenu"]>(
@@ -51,19 +54,25 @@ export function TaskbarSystemWidget() {
       </Text>
 
       <VStack spacing={3} align="stretch">
-        <CPUMonitor usage={metrics.cpu.usage} cores={metrics.cpu.cores} />
+        <Suspense fallback={<Text fontSize="sm" color="gray.500">Loading CPU monitor...</Text>}>
+          <CPUMonitor usage={metrics.cpu.usage} cores={metrics.cpu.cores} />
+        </Suspense>
         <Divider />
-        <RAMMonitor
-          used={metrics.ram.used}
-          total={metrics.ram.total}
-          usage={metrics.ram.usage}
-        />
+        <Suspense fallback={<Text fontSize="sm" color="gray.500">Loading RAM monitor...</Text>}>
+          <RAMMonitor
+            used={metrics.ram.used}
+            total={metrics.ram.total}
+            usage={metrics.ram.usage}
+          />
+        </Suspense>
         <Divider />
-        <NetworkMonitor
-          online={metrics.network.online}
-          requests={metrics.network.requests}
-          latency={metrics.network.latency}
-        />
+        <Suspense fallback={<Text fontSize="sm" color="gray.500">Loading Network monitor...</Text>}>
+          <NetworkMonitor
+            online={metrics.network.online}
+            requests={metrics.network.requests}
+            latency={metrics.network.latency}
+          />
+        </Suspense>
       </VStack>
 
       {error && (

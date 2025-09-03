@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { AppAboutMe } from "@/components/desktop/apps/AppAboutMe";
 import { AppAboutSite } from "@/components/desktop/apps/AppAboutSite";
 import { AppBlog } from "@/components/desktop/apps/AppBlog";
@@ -5,10 +6,12 @@ import { AppContacts } from "@/components/desktop/apps/AppContacts";
 import { AppEducation } from "@/components/desktop/apps/AppEducation";
 import { AppGuestBook } from "@/components/desktop/apps/AppGuestBook";
 import { AppProjects } from "@/components/desktop/apps/AppProjects";
-import { AppSettings } from "@/components/desktop/apps/AppSettings";
 import { AppTerminal } from "@/components/desktop/apps/AppTerminal";
 import { AppTodo } from "@/components/desktop/apps/AppTodo";
 import { AppWorkHistory } from "@/components/desktop/apps/AppWorkHistory";
+
+// Lazy load heavy components
+const AppSettings = lazy(() => import("@/components/desktop/apps/AppSettings").then(module => ({ default: module.AppSettings })));
 
 const apps = [
   "DesktopMainView",
@@ -99,7 +102,11 @@ export function makeLocalApps(): Array<DesktopIcon> {
       iconName: "config-users.png",
       appName: "AppSettings",
       title: "Settings",
-      component: <AppSettings />,
+      component: (
+        <Suspense fallback={<div>Loading Settings...</div>}>
+          <AppSettings />
+        </Suspense>
+      ),
     },
     {
       iconName: "terminal.png",
