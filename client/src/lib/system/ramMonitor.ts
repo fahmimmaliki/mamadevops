@@ -17,7 +17,7 @@ export function getRAMUsage(): SystemMetrics['ram'] {
     return { used, total, usage };
   } else {
     // Fallback for unsupported browsers
-    const total = 4096; // Assume 4GB
+    const total = 65536; // Assume 64GB
     const used = total * (Math.random() * 0.8 + 0.1); // 10-90%
     const usage = (used / total) * 100;
 

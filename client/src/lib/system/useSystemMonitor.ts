@@ -5,8 +5,14 @@ import { getRAMUsage } from './ramMonitor';
 import { getNetworkStatus, setupNetworkMonitoring, cleanupNetwork } from './networkMonitor';
 
 const initialState: MonitorState = {
-  metrics: null,
+  metrics: {
+    cpu: { usage: 0, cores: 16 },
+    ram: { used: 0, total: 0, usage: 0 },
+    network: { online: navigator.onLine, requests: 0 },
+    timestamp: Date.now(),
+  },
   isMonitoring: false,
+  isLoading: true,
   error: null,
   config: {
     updateInterval: 1000,
@@ -24,7 +30,9 @@ function monitorReducer(state: MonitorState, action: MonitorAction): MonitorStat
     case 'STOP_MONITORING':
       return { ...state, isMonitoring: false };
     case 'UPDATE_METRICS':
-      return { ...state, metrics: action.payload };
+      return { ...state, metrics: action.payload, isLoading: false };
+    case 'SET_LOADING':
+      return { ...state, isLoading: action.payload };
     case 'SET_ERROR':
       return { ...state, error: action.payload };
     case 'UPDATE_CONFIG':
@@ -45,13 +53,22 @@ export function useSystemMonitor(config?: Partial<MonitorConfig>) {
   const updateMetrics = () => {
     try {
       const metrics: SystemMetrics = {
-        cpu: state.config.cpuEnabled ? getCPUUsage() : { usage: 0, cores: navigator.hardwareConcurrency || 1 },
+        cpu: state.config.cpuEnabled ? getCPUUsage() : { usage: 0, cores: 16 },
         ram: state.config.ramEnabled ? getRAMUsage() : { used: 0, total: 0, usage: 0 },
         network: state.config.networkEnabled ? getNetworkStatus() : { online: navigator.onLine, requests: 0 },
         timestamp: Date.now(),
       };
       dispatch({ type: 'UPDATE_METRICS', payload: metrics });
+      dispatch({ type: 'SET_ERROR', payload: null }); // Clear error on success
     } catch (error) {
+      // Fallback metrics on error
+      const fallbackMetrics: SystemMetrics = {
+        cpu: { usage: 0, cores: 16 },
+        ram: { used: 0, total: 0, usage: 0 },
+        network: { online: navigator.onLine, requests: 0 },
+        timestamp: Date.now(),
+      };
+      dispatch({ type: 'UPDATE_METRICS', payload: fallbackMetrics });
       dispatch({ type: 'SET_ERROR', payload: error instanceof Error ? error.message : 'Unknown error' });
     }
   };
@@ -59,8 +76,9 @@ export function useSystemMonitor(config?: Partial<MonitorConfig>) {
   const startMonitoring = () => {
     if (state.isMonitoring) return;
     dispatch({ type: 'START_MONITORING' });
+    dispatch({ type: 'SET_LOADING', payload: true });
     setupNetworkMonitoring();
-    updateMetrics();
+    updateMetrics(); // Immediate update
     intervalRef.current = setInterval(updateMetrics, state.config.updateInterval);
   };
 
@@ -98,5 +116,6 @@ export function useSystemMonitor(config?: Partial<MonitorConfig>) {
     startMonitoring,
     stopMonitoring,
     updateConfig,
+    isLoading: state.isLoading,
   };
 }

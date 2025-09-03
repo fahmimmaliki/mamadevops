@@ -100,7 +100,8 @@ export function DesktopMainView() {
     <Flex
       flexGrow={1}
       backgroundImage="url(/images/desktop-bg/mamadevops-bg.jpeg)"
-      backgroundRepeat="repeat"
+      backgroundRepeat="no-repeat"
+      backgroundSize="cover"
       pos="relative"
       backgroundPosition="center"
       onClick={handleClick}

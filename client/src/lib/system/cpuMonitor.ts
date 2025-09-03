@@ -5,7 +5,7 @@ let longTaskTime = 0;
 let lastUpdate = performance.now();
 
 export function getCPUUsage(): SystemMetrics['cpu'] {
-  const cores = navigator.hardwareConcurrency || 1;
+  const cores = 16;
 
   if ('PerformanceObserver' in window) {
     if (!observer) {

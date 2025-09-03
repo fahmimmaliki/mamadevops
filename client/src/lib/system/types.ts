@@ -27,6 +27,7 @@ export interface MonitorConfig {
 export interface MonitorState {
   metrics: SystemMetrics | null;
   isMonitoring: boolean;
+  isLoading: boolean;
   error: string | null;
   config: MonitorConfig;
 }
@@ -35,5 +36,6 @@ export type MonitorAction =
   | { type: 'START_MONITORING' }
   | { type: 'STOP_MONITORING' }
   | { type: 'UPDATE_METRICS'; payload: SystemMetrics }
+  | { type: 'SET_LOADING'; payload: boolean }
   | { type: 'SET_ERROR'; payload: string }
   | { type: 'UPDATE_CONFIG'; payload: Partial<MonitorConfig> };

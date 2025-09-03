@@ -1,4 +1,4 @@
-import { Flex, VStack, Text, Divider } from "@chakra-ui/react";
+import { Flex, VStack, Text, Divider, Spinner, Center } from "@chakra-ui/react";
 import { useSelector } from "react-redux";
 import { lazy, Suspense } from "react";
 import height from "@/lib/height";
@@ -22,10 +22,37 @@ export function TaskbarSystemWidget() {
     (state) => state.settings.systemMonitorEnabled
   );
 
-  const { metrics, isMonitoring, error } = useSystemMonitor();
+  const { metrics, isMonitoring, isLoading, error } = useSystemMonitor();
 
-  if (!isMonitoring || !metrics || !systemMonitorEnabled) {
+  if (!isMonitoring || !systemMonitorEnabled) {
     return null;
+  }
+
+  if (isLoading) {
+    return (
+      <Center
+        pos="absolute"
+        top={taskbarMenu === "SystemWidget" ? height.taskbar : "-100vh"}
+        right={0}
+        left={{ base: 0, md: "auto" }}
+        zIndex={zIndex.timeWidget + 1}
+        flexDir="column"
+        bgColor="white"
+        userSelect="none"
+        borderRadius="md"
+        boxShadow="lg"
+        border="1px solid"
+        borderColor="gray.200"
+        minW={{ base: "100vw", md: "320px" }}
+        maxW={{ base: "100vw", md: "400px" }}
+        p={4}
+        mx={{ base: 2, md: 0 }}
+        h="200px"
+      >
+        <Spinner size="lg" color="debian.500" />
+        <Text mt={2} color="gray.500">Loading system monitor...</Text>
+      </Center>
+    );
   }
 
   return (
