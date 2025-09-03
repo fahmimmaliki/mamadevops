@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-type TaskbarMenu = "AppMenu" | "TimeWidget" | "WifiIcon";
+type TaskbarMenu = "AppMenu" | "TimeWidget" | "WifiIcon" | "WeatherWidget" | "SystemWidget";
 
 export type TaskbarState = {
   taskbarMenu?: TaskbarMenu;

@@ -4,8 +4,8 @@ import { useRouter } from "next/router";
 import { useEffect, useRef, useCallback } from "react";
 import { isAndroid } from "react-device-detect";
 import { useDispatch } from "react-redux";
-import { Terminal as Terminal_ } from "xterm";
-import { FitAddon } from "xterm-addon-fit";
+import { Terminal as Terminal_ } from "@xterm/xterm";
+import { FitAddon } from "@xterm/addon-fit";
 import { type App } from "@/lib/apps/apps";
 import { executeCommand } from "@/lib/terminal/terminal";
 import {

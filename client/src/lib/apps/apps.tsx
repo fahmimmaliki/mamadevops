@@ -5,6 +5,7 @@ import { AppContacts } from "@/components/desktop/apps/AppContacts";
 import { AppEducation } from "@/components/desktop/apps/AppEducation";
 import { AppGuestBook } from "@/components/desktop/apps/AppGuestBook";
 import { AppProjects } from "@/components/desktop/apps/AppProjects";
+import { AppSettings } from "@/components/desktop/apps/AppSettings";
 import { AppTerminal } from "@/components/desktop/apps/AppTerminal";
 import { AppTodo } from "@/components/desktop/apps/AppTodo";
 import { AppWorkHistory } from "@/components/desktop/apps/AppWorkHistory";
@@ -19,6 +20,7 @@ const apps = [
   "AppContacts",
   "AppProjects",
   "AppBlog",
+  "AppSettings",
   "AppTodo",
   "AppGuestBook",
 ] as const;
@@ -92,6 +94,12 @@ export function makeLocalApps(): Array<DesktopIcon> {
       appName: "AppBlog",
       title: "Blog",
       component: <AppBlog />,
+    },
+    {
+      iconName: "config-users.png",
+      appName: "AppSettings",
+      title: "Settings",
+      component: <AppSettings />,
     },
     {
       iconName: "terminal.png",
