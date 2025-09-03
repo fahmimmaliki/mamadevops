@@ -7,6 +7,10 @@
 - Add system monitoring widgets for CPU, RAM, and network
 - Add settings app
 - Implement comprehensive blog feature with dev.to integration and book-like UI
+- Add desktop background customization via right-click context menu
+  - Support for 5 background options with persistent settings
+  - Realistic desktop context menu with precise positioning
+  - Keyboard navigation and visual feedback
 
 ### Fixes
 - Add close button to settings app

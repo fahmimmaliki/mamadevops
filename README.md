@@ -43,6 +43,31 @@ The comprehensive blog feature integrates with dev.to to fetch and display blog 
 
 The settings app provides configuration options with a close button for easy navigation.
 
+## Desktop Background Customization
+
+The desktop environment now supports dynamic background customization through an intuitive right-click context menu.
+
+### Features
+
+- **Right-Click Context Menu**: Right-click anywhere on the desktop background to access the background selection menu
+- **Multiple Background Options**: Choose from 5 beautiful background images:
+  - Mama DevOps (default)
+  - Mama Background
+  - Butterfly
+  - Arch UWU
+  - Debian UWU
+- **Persistent Settings**: Your background choice is automatically saved and restored on page reload
+- **Realistic Desktop Experience**: Context menu appears exactly where you right-click with proper desktop styling
+- **Keyboard Navigation**: Press Escape to close the menu
+- **Visual Feedback**: Current background shows a checkmark in the menu
+
+### Usage
+
+1. Right-click anywhere on the desktop background
+2. Select your preferred background from the context menu
+3. The background changes immediately and is saved for future sessions
+4. Click outside the menu or press Escape to cancel
+
 ## System Monitoring Widgets
 
 Real-time monitoring widgets for CPU usage, RAM consumption, and network activity, displayed in the taskbar for quick access.
