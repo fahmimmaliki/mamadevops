@@ -3,6 +3,7 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 export type SettingsState = {
   weatherWidgetEnabled: boolean;
   systemMonitorEnabled: boolean;
+  desktopBackground: string;
 };
 
 const SETTINGS_KEY = "app-settings";
@@ -12,6 +13,7 @@ const getInitialSettings = (): SettingsState => {
     return {
       weatherWidgetEnabled: true,
       systemMonitorEnabled: true,
+      desktopBackground: "/images/desktop-bg/mamadevops-bg.jpeg",
     };
   }
 
@@ -27,6 +29,7 @@ const getInitialSettings = (): SettingsState => {
   return {
     weatherWidgetEnabled: true,
     systemMonitorEnabled: true,
+    desktopBackground: "/images/desktop-bg/mamadevops-bg.jpeg",
   };
 };
 
@@ -42,10 +45,12 @@ const saveSettingsToStorage = (settings: SettingsState) => {
 
 export type SetWeatherWidgetEnabledAction = PayloadAction<boolean>;
 export type SetSystemMonitorEnabledAction = PayloadAction<boolean>;
+export type SetDesktopBackgroundAction = PayloadAction<string>;
 
 type Action = {
   setWeatherWidgetEnabled: (state: SettingsState, action: SetWeatherWidgetEnabledAction) => void;
   setSystemMonitorEnabled: (state: SettingsState, action: SetSystemMonitorEnabledAction) => void;
+  setDesktopBackground: (state: SettingsState, action: SetDesktopBackgroundAction) => void;
 };
 
 const settingsSlice = createSlice<SettingsState, Action, "settings">({
@@ -60,9 +65,13 @@ const settingsSlice = createSlice<SettingsState, Action, "settings">({
       state.systemMonitorEnabled = action.payload;
       saveSettingsToStorage(state);
     },
+    setDesktopBackground: (state: SettingsState, action: SetDesktopBackgroundAction) => {
+      state.desktopBackground = action.payload;
+      saveSettingsToStorage(state);
+    },
   },
 });
 
-export const { setWeatherWidgetEnabled, setSystemMonitorEnabled } = settingsSlice.actions;
+export const { setWeatherWidgetEnabled, setSystemMonitorEnabled, setDesktopBackground } = settingsSlice.actions;
 
 export default settingsSlice.reducer;

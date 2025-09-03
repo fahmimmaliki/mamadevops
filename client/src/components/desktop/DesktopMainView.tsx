@@ -1,7 +1,8 @@
 import { Flex } from "@chakra-ui/react";
-import React, { useCallback, useEffect } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { DesktopMainViewModal } from "@/components/desktop/DekstopMainViewModal";
+import { DesktopContextMenu } from "@/components/desktop/DesktopContextMenu";
 import { DesktopDragArea } from "@/components/desktop/DesktopDragArea";
 import { DesktopInfoPopover } from "@/components/desktop/DesktopInfoPopover";
 import type { App } from "@/lib/apps/apps";
@@ -27,6 +28,18 @@ export function DesktopMainView() {
   const taskbarMenu = useSelector<RootState, TaskbarState["taskbarMenu"]>(
     (state) => state.taskbar.taskbarMenu
   );
+
+  const desktopBackground = useSelector<RootState, string>(
+    (state) => state.settings.desktopBackground
+  );
+
+  const [contextMenu, setContextMenu] = useState<{
+    isOpen: boolean;
+    position: { x: number; y: number };
+  }>({
+    isOpen: false,
+    position: { x: 0, y: 0 },
+  });
 
   const setFocusedDesktopApp = useCallback<
     (args: App) => SetFocusedDesktopAppAction
@@ -92,25 +105,52 @@ export function DesktopMainView() {
       if (taskbarMenu !== undefined) {
         dispatch(setTaskbarMenu());
       }
+      // Close context menu on left click
+      if (contextMenu.isOpen) {
+        setContextMenu({ isOpen: false, position: { x: 0, y: 0 } });
+      }
     },
-    [dispatch, taskbarMenu, unfocusApp]
+    [dispatch, taskbarMenu, unfocusApp, contextMenu.isOpen]
   );
 
+  const handleContextMenu = useCallback(
+    (e: React.MouseEvent) => {
+      e.preventDefault();
+      setContextMenu({
+        isOpen: true,
+        position: { x: e.clientX, y: e.clientY },
+      });
+    },
+    []
+  );
+
+  const closeContextMenu = useCallback(() => {
+    setContextMenu({ isOpen: false, position: { x: 0, y: 0 } });
+  }, []);
+
   return (
-    <Flex
-      flexGrow={1}
-      backgroundImage="url(/images/desktop-bg/mamadevops-bg.jpeg)"
-      backgroundRepeat="no-repeat"
-      backgroundSize="cover"
-      pos="relative"
-      backgroundPosition="center"
-      onClick={handleClick}
-    >
-      <DesktopDragArea />
-      <Flex alignSelf="flex-end" m={4}>
-        <DesktopInfoPopover />
+    <>
+      <Flex
+        flexGrow={1}
+        backgroundImage={`url(${desktopBackground})`}
+        backgroundRepeat="no-repeat"
+        backgroundSize="cover"
+        pos="relative"
+        backgroundPosition="center"
+        onClick={handleClick}
+        onContextMenu={handleContextMenu}
+      >
+        <DesktopDragArea />
+        <Flex alignSelf="flex-end" m={4}>
+          <DesktopInfoPopover />
+        </Flex>
+        <DesktopMainViewModal />
       </Flex>
-      <DesktopMainViewModal />
-    </Flex>
+      <DesktopContextMenu
+        isOpen={contextMenu.isOpen}
+        onClose={closeContextMenu}
+        position={contextMenu.position}
+      />
+    </>
   );
 }
