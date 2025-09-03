@@ -1,13 +1,21 @@
 import { VStack, Text, Switch, FormControl, FormLabel, Divider, Box } from "@chakra-ui/react";
+import { useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { AppLayout } from "@/components/desktop/apps/layout/AppLayout";
 import { RootState } from "@/store";
 import { setWeatherWidgetEnabled, setSystemMonitorEnabled } from "@/store/settings";
+import { setActiveDesktopApp } from "@/store/desktop";
+import type { App } from "@/lib/apps/apps";
 
 export function AppSettings() {
   const dispatch = useDispatch();
   const { weatherWidgetEnabled, systemMonitorEnabled } = useSelector(
     (state: RootState) => state.settings
+  );
+
+  const setActiveDesktopAppAction = useCallback(
+    (app: App) => dispatch(setActiveDesktopApp(app)),
+    [dispatch]
   );
 
   const handleWeatherToggle = (enabled: boolean) => {
@@ -18,9 +26,10 @@ export function AppSettings() {
     dispatch(setSystemMonitorEnabled(enabled));
   };
 
-  const onClose = () => {
-    // This will be handled by the parent layout
-  };
+  const onClose = useCallback(
+    () => setActiveDesktopAppAction("DesktopMainView"),
+    [setActiveDesktopAppAction]
+  );
 
   return (
     <AppLayout title="Settings" onClose={onClose}>
