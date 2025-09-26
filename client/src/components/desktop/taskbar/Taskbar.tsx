@@ -20,13 +20,15 @@ export function Taskbar() {
       <Flex
         h={{ base: "40px", md: height.taskbar }}
         w="100%"
-        bgColor="debian.500"
-        color="white"
-        borderBottom="1px solid rgba(0, 0, 0, 0.1)"
+        bgColor="primary"
+        color="text"
+        borderBottom="1px solid"
+        borderColor="border"
         zIndex={zIndex.taskbar}
         pos="relative"
         px={{ base: 2, md: 0 }}
         overflowX={{ base: "auto", md: "visible" }}
+        className="taskbar"
       >
         <TaskbarAppMenuButton />
         <TaskbarWifiIcon />

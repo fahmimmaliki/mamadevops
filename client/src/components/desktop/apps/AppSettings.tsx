@@ -1,15 +1,15 @@
-import { VStack, Text, Switch, FormControl, FormLabel, Divider, Box } from "@chakra-ui/react";
+import { VStack, Text, Switch, FormControl, FormLabel, Divider, Box, Select } from "@chakra-ui/react";
 import { useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { AppLayout } from "@/components/desktop/apps/layout/AppLayout";
 import { RootState } from "@/store";
-import { setWeatherWidgetEnabled, setSystemMonitorEnabled } from "@/store/settings";
+import { setWeatherWidgetEnabled, setSystemMonitorEnabled, setTheme, type ThemeType } from "@/store/settings";
 import { setActiveDesktopApp } from "@/store/desktop";
 import type { App } from "@/lib/apps/apps";
 
 export function AppSettings() {
   const dispatch = useDispatch();
-  const { weatherWidgetEnabled, systemMonitorEnabled } = useSelector(
+  const { weatherWidgetEnabled, systemMonitorEnabled, theme } = useSelector(
     (state: RootState) => state.settings
   );
 
@@ -24,6 +24,10 @@ export function AppSettings() {
 
   const handleSystemMonitorToggle = (enabled: boolean) => {
     dispatch(setSystemMonitorEnabled(enabled));
+  };
+
+  const handleThemeChange = (selectedTheme: ThemeType) => {
+    dispatch(setTheme(selectedTheme));
   };
 
   const onClose = useCallback(
@@ -76,6 +80,31 @@ export function AppSettings() {
 
         <Text fontSize="sm" color="gray.500" ml={4}>
           Show CPU, RAM, and network usage in the taskbar
+        </Text>
+
+        <Divider />
+
+        <FormControl display="flex" alignItems="center" justifyContent="space-between">
+          <FormLabel htmlFor="theme-select" mb="0" fontSize="md" fontWeight="medium">
+            Theme
+          </FormLabel>
+          <Select
+            id="theme-select"
+            value={theme}
+            onChange={(e) => handleThemeChange(e.target.value as ThemeType)}
+            width="150px"
+            size="sm"
+          >
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="debian">Debian</option>
+            <option value="arch">Arch</option>
+            <option value="mama">Mama</option>
+          </Select>
+        </FormControl>
+
+        <Text fontSize="sm" color="gray.500" ml={4}>
+          Choose the color theme for the interface
         </Text>
 
         <Divider />

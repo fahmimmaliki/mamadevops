@@ -30,16 +30,19 @@ export function AppDesktopLayoutContent({
       h={isFullScreen ? "100%" : "726px"}
       flexDir="column"
       pb={isFullScreen ? "2.1rem" : 4}
+      className="app-window"
     >
       <Flex
         position="relative"
-        backgroundColor="debian.500"
+        backgroundColor="primary"
         minHeight="35px"
         width="100%"
         borderTopRadius={isFullScreen ? "0" : "10px"}
-        borderTop="1px solid rgba(0, 0, 0, 0.1)"
-        borderRight="1px solid rgba(0, 0, 0, 0.1)"
-        borderLeft="1px solid rgba(0, 0, 0, 0.1)"
+        borderTop="1px solid"
+        borderRight="1px solid"
+        borderLeft="1px solid"
+        borderColor="border"
+        className="app-window-header"
         onPointerDown={(e) => {
           onPointerDown?.(e);
         }}
@@ -51,7 +54,7 @@ export function AppDesktopLayoutContent({
           textAlign="center"
           alignItems="center"
           justifyContent="center"
-          color="aliceblue"
+          color="text"
           fontWeight="600"
           letterSpacing="wider"
           userSelect="none"
@@ -70,13 +73,13 @@ export function AppDesktopLayoutContent({
             onClick={() => {
               onClickFullscreen(!isFullScreen);
             }}
-            _hover={{ bgColor: "debian.600" }}
+            _hover={{ bgColor: "secondary" }}
           >
             <Icon
               as={isFullScreen ? BiExitFullscreen : BiFullscreen}
               w={isFullScreen ? "20px" : "16px"}
               h={isFullScreen ? "20px" : "16px"}
-              color="white"
+              color="text"
               mr={5}
               ml={5}
             />
@@ -85,15 +88,15 @@ export function AppDesktopLayoutContent({
             alignItems="center"
             cursor="pointer"
             onClick={onClickClose}
-            _hover={{ bgColor: "debian.600" }}
+            _hover={{ bgColor: "secondary" }}
             borderTopRightRadius="10px"
           >
-            <CloseIcon w={3} h={3} color="white" mr={5} ml={5} />
+            <CloseIcon w={3} h={3} color="text" mr={5} ml={5} />
           </Flex>
         </Flex>
       </Flex>
       <Flex
-        bgColor={bgColor ?? "white"}
+        bgColor={bgColor ?? "surface"}
         borderBottomRadius={isFullScreen ? "0" : "10px"}
         p={noPadding ? 0 : 4}
         overflowY="auto"
@@ -101,6 +104,10 @@ export function AppDesktopLayoutContent({
         h={isFullScreen ? "100%" : "unset"}
         minH="500px"
         cursor="default"
+        className="app-window-content"
+        border="1px solid"
+        borderTop="none"
+        borderColor="border"
       >
         {children}
       </Flex>

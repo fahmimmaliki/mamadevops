@@ -25,10 +25,10 @@ export function TaskbarAppMenuButton() {
       <Flex
         alignItems="center"
         cursor="pointer"
-        _hover={{ bgColor: "debian.600" }}
+        _hover={{ bgColor: "secondary" }}
         justifyContent="space-between"
         onClick={handleClick}
-        bgColor={taskbarMenu === "AppMenu" ? "debian.600" : "debian.500"}
+        bgColor={taskbarMenu === "AppMenu" ? "secondary" : "primary"}
       >
         <Image
           src="/icons/app-other.png"

@@ -42,16 +42,18 @@ export function TaskbarAppMenu() {
       position="absolute"
       top={height.taskbar}
       zIndex={zIndex.appMenu}
-      backgroundColor="debian.500"
-      color="white"
+      backgroundColor="primary"
+      color="text"
       p={4}
       visibility={taskbarMenu === "AppMenu" ? "visible" : "hidden"}
-      borderRight="1px solid rgba(0, 0, 0, 0.1)"
-      borderBottom="1px solid rgba(0, 0, 0, 0.1)"
+      borderRight="1px solid"
+      borderBottom="1px solid"
+      borderColor="border"
       flexDir="column"
+      className="start-menu"
     >
       <Flex>
-        <Flex w="40%" borderRight="1px solid rgba(0, 0, 0, 0.1)" pt={2}>
+        <Flex w="40%" borderRight="1px solid" borderColor="border" pt={2}>
           All
         </Flex>
         <Flex w="60%" flexDir="column" pl={2}>
@@ -61,7 +63,7 @@ export function TaskbarAppMenu() {
                 key={app.appName}
                 alignItems="center"
                 p={2}
-                _hover={{ bgColor: "debian.600" }}
+                _hover={{ bgColor: "secondary" }}
                 borderRadius="5px"
                 cursor="pointer"
                 onClick={() => {
@@ -86,7 +88,7 @@ export function TaskbarAppMenu() {
                 key={app.appName}
                 alignItems="center"
                 p={2}
-                _hover={{ bgColor: "debian.600" }}
+                _hover={{ bgColor: "secondary" }}
                 borderRadius="5px"
                 cursor="pointer"
                 onClick={() => {
@@ -109,12 +111,13 @@ export function TaskbarAppMenu() {
       </Flex>
       <Flex
         flexDir="column"
-        borderTop="1px solid rgba(0, 0, 0, 0.1)"
+        borderTop="1px solid"
+        borderColor="border"
         pt={3}
         mt={3}
       >
         <Flex
-          _hover={{ bgColor: "debian.600" }}
+          _hover={{ bgColor: "secondary" }}
           p={2}
           cursor="pointer"
           w="180px"
@@ -127,7 +130,7 @@ export function TaskbarAppMenu() {
           <Text userSelect="none">Shutdown</Text>
         </Flex>
         <Flex
-          _hover={{ bgColor: "debian.600" }}
+          _hover={{ bgColor: "secondary" }}
           p={2}
           cursor="pointer"
           w="180px"

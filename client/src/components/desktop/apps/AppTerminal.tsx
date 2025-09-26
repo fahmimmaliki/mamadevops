@@ -1,9 +1,11 @@
 import { Flex, Text } from "@chakra-ui/react";
 import { useCallback, useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { AppLayout } from "@/components/desktop/apps/layout/AppLayout";
 import { Terminal } from "@/components/shared/Terminal";
 import type { App } from "@/lib/apps/apps";
+import { themeConfigs } from "@/config/theme";
+import type { RootState } from "@/store";
 import useDelayRenderOnTouchDevice from "@/lib/useDelayRenderOnTouchDevice";
 import useIsTouchDevice from "@/lib/useIsTouchDevice";
 import {
@@ -15,6 +17,10 @@ export function AppTerminal() {
   const dispatch = useDispatch();
   const isTouchDevice = useIsTouchDevice();
   const [isClosingDown, setIsClosingDown] = useState(false);
+  const currentTheme = useSelector<RootState, string>(
+    (state) => state.settings.theme
+  );
+  const themeConfig = themeConfigs[currentTheme as keyof typeof themeConfigs] || themeConfigs.debian;
 
   const setActiveDesktopApp = useCallback<
     (args: App) => SetActiveDesktopAppAction
@@ -45,13 +51,13 @@ export function AppTerminal() {
       onClose={() => setIsClosingDown(true)}
       isScrollable={false}
       noPadding
-      bgColor="black"
+      bgColor={themeConfig.terminal?.background || "black"}
     >
-      <Flex color="white" overflow="hidden" p={2}>
+      <Flex color={themeConfig.terminal?.foreground || "white"} overflow="hidden" p={2}>
         {shouldRenderTerminal ? (
           !isClosingDown && <Terminal withHelp={true} />
         ) : (
-          <Text fontFamily="DOS VGA">Loading...</Text>
+          <Text fontFamily="DOS VGA" color={themeConfig.terminal?.foreground || "white"}>Loading...</Text>
         )}
       </Flex>
     </AppLayout>

@@ -19,14 +19,15 @@ export function TaskbarTimeWidget() {
 
   return (
     <Flex
-      color="debian.500"
+      color="primary"
       pos="absolute"
       top={taskbarMenu === "TimeWidget" ? height.taskbar : "-100vh"}
       right={0}
       zIndex={zIndex.timeWidget}
       flexDir="column"
-      bgColor="white"
+      bgColor="surface"
       userSelect="none"
+      className="time-widget"
     >
       <Flex>
         <Flex flexDir="column" p="0 1rem">

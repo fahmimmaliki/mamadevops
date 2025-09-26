@@ -1,7 +1,6 @@
-import { ChakraProvider } from "@chakra-ui/react";
 import { PropsWithChildren } from "react";
 import { Provider as ReduxProvider } from "react-redux";
-import theme from "@/config/theme";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import ConnectionCheckerProvider from "@/ConnectionCheckerProvider";
 import DragConstraintProvider from "@/DragConstraintProvider";
 import store from "@/store";
@@ -11,11 +10,11 @@ export function Provider({
 }: PropsWithChildren<Record<string, unknown>>) {
   return (
     <ReduxProvider store={store}>
-      <ChakraProvider theme={theme}>
+      <ThemeProvider>
         <ConnectionCheckerProvider>
           <DragConstraintProvider>{children}</DragConstraintProvider>
         </ConnectionCheckerProvider>
-      </ChakraProvider>
+      </ThemeProvider>
     </ReduxProvider>
   );
 }

@@ -3,11 +3,13 @@ import styled from "@emotion/styled";
 import { useRouter } from "next/router";
 import { useEffect, useRef, useCallback } from "react";
 import { isAndroid } from "react-device-detect";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Terminal as Terminal_ } from "@xterm/xterm";
 import { FitAddon } from "@xterm/addon-fit";
 import { type App } from "@/lib/apps/apps";
 import { executeCommand } from "@/lib/terminal/terminal";
+import { themeConfigs } from "@/config/theme";
+import type { RootState } from "@/store";
 import {
   setActiveDesktopApp as setActiveDesktopAppAction,
   SetActiveDesktopAppAction,
@@ -31,20 +33,55 @@ type Props = {
 
 export default function XTerm(props: Props) {
   const ref = useRef<HTMLDivElement>(null);
+  const terminalRef = useRef<Terminal_ | null>(null);
   const router = useRouter();
   const dispatch = useDispatch();
+  const currentTheme = useSelector<RootState, string>(
+    (state) => state.settings.theme
+  );
+  const themeConfig = themeConfigs[currentTheme as keyof typeof themeConfigs] || themeConfigs.debian;
   const setActiveDesktopApp = useCallback<
     (args: App) => SetActiveDesktopAppAction
   >((payload) => dispatch(setActiveDesktopAppAction(payload)), [dispatch]);
 
   useEffect(() => {
     if (ref.current) {
+      // Dispose existing terminal if it exists
+      if (terminalRef.current) {
+        terminalRef.current.dispose();
+      }
+
+      const ansiColors = themeConfig.terminal?.ansi || [];
+      const terminalTheme = {
+        background: themeConfig.terminal?.background || "#000000",
+        foreground: themeConfig.terminal?.foreground || "#ffffff",
+        black: ansiColors[0] || "#000000",
+        red: ansiColors[1] || "#ff5555",
+        green: ansiColors[2] || "#50fa7b",
+        yellow: ansiColors[3] || "#f1fa8c",
+        blue: ansiColors[4] || "#bd93f9",
+        magenta: ansiColors[5] || "#ff79c6",
+        cyan: ansiColors[6] || "#8be9fd",
+        white: ansiColors[7] || "#bfbfbf",
+        brightBlack: ansiColors[8] || "#4d4d4d",
+        brightRed: ansiColors[9] || "#ff6e6e",
+        brightGreen: ansiColors[10] || "#69ff94",
+        brightYellow: ansiColors[11] || "#ffffa5",
+        brightBlue: ansiColors[12] || "#d6acff",
+        brightMagenta: ansiColors[13] || "#ff92df",
+        brightCyan: ansiColors[14] || "#a4ffff",
+        brightWhite: ansiColors[15] || "#ffffff",
+      };
+
       const terminal = new Terminal_({
         cursorStyle: "bar",
         cursorBlink: true,
         lineHeight: isAndroid ? 1.4 : 1.2,
         fontFamily: "DOS VGA",
+        theme: terminalTheme,
       });
+
+      terminalRef.current = terminal;
       const fitAddon = new FitAddon();
 
       let command = "";
@@ -148,7 +185,16 @@ export default function XTerm(props: Props) {
         });
       }
     }
-  }, [props.withHelp, ref, router, setActiveDesktopApp]);
+  }, [props.withHelp, ref, router, setActiveDesktopApp, currentTheme]);
 
-  return <Container ref={ref} bgColor="green" w="100%" />;
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (terminalRef.current) {
+        terminalRef.current.dispose();
+      }
+    };
+  }, []);
+
+  return <Container ref={ref} bgColor={themeConfig.terminal?.background || "black"} w="100%" />;
 }

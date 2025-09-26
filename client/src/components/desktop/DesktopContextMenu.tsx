@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { useColorModeValue } from "@chakra-ui/react";
 import type { RootState } from "@/store";
-import { setDesktopBackground } from "@/store/settings";
+import { setDesktopBackground, setTheme, type ThemeType } from "@/store/settings";
 
 const backgroundOptions = [
   { name: "Mama DevOps", path: "/images/desktop-bg/mamadevops-bg.jpeg" },
@@ -9,6 +10,14 @@ const backgroundOptions = [
   { name: "Butterfly", path: "/images/desktop-bg/butterfly.jpg" },
   { name: "Arch UWU", path: "/images/desktop-bg/arch-uwu.png" },
   { name: "Debian UWU", path: "/images/desktop-bg/debian-uwu.png" },
+];
+
+const themeOptions: { name: string; value: ThemeType }[] = [
+  { name: "Light", value: "light" },
+  { name: "Dark", value: "dark" },
+  { name: "Debian", value: "debian" },
+  { name: "Arch", value: "arch" },
+  { name: "Mama", value: "mama" },
 ];
 
 interface DesktopContextMenuProps {
@@ -23,9 +32,28 @@ export function DesktopContextMenu({ isOpen, onClose, position }: DesktopContext
   const currentBackground = useSelector<RootState, string>(
     (state) => state.settings.desktopBackground
   );
+  const currentTheme = useSelector<RootState, ThemeType>(
+    (state) => state.settings.theme
+  );
+
+  // High contrast context menu colors for guaranteed visibility
+  // Always use light background with dark text for maximum readability
+  const menuBg = "#ffffff"; // Always white background
+  const menuBorder = "#cccccc"; // Medium gray border
+  const headerBg = "#f8f8f8"; // Light gray header
+  const headerBorder = "#e0e0e0"; // Light gray header border
+  const headerText = "#333333"; // Dark gray header text
+  const menuText = "#000000"; // Always black text for maximum contrast
+  const itemHoverBg = "#e6f3ff"; // Light blue hover
+  const checkmarkColor = "#0078d4"; // Blue checkmark
 
   const handleBackgroundChange = (backgroundPath: string) => {
     dispatch(setDesktopBackground(backgroundPath));
+    onClose();
+  };
+
+  const handleThemeChange = (theme: ThemeType) => {
+    dispatch(setTheme(theme));
     onClose();
   };
 
@@ -61,35 +89,54 @@ export function DesktopContextMenu({ isOpen, onClose, position }: DesktopContext
 
   // Adjust position to ensure menu stays within viewport
   const menuWidth = 200;
-  const menuHeight = backgroundOptions.length * 32 + 60; // Approximate height
+  const menuHeight = (backgroundOptions.length + themeOptions.length) * 32 + 100; // Approximate height for both sections
   const adjustedX = Math.min(position.x, window.innerWidth - menuWidth);
   const adjustedY = Math.min(position.y, window.innerHeight - menuHeight);
 
   return (
-    <div
-      ref={menuRef}
-      style={{
-        position: "fixed",
-        top: adjustedY,
-        left: adjustedX,
-        zIndex: 9999,
-        backgroundColor: "#ffffff",
-        border: "1px solid #cccccc",
-        borderRadius: "4px",
-        boxShadow: "0 4px 12px rgba(0, 0, 0, 0.15)",
-        minWidth: "200px",
-        fontFamily: "system-ui, -apple-system, sans-serif",
-        fontSize: "14px",
-        userSelect: "none",
-      }}
-    >
+    <>
+      <style dangerouslySetInnerHTML={{
+        __html: `
+          .context-menu, .context-menu * {
+            color: #000000 !important;
+            background-color: #ffffff !important;
+          }
+          .context-menu-item:hover {
+            background-color: #e6f3ff !important;
+          }
+          .context-menu-header {
+            color: #333333 !important;
+            background-color: #f8f8f8 !important;
+          }
+        `
+      }} />
+      <div
+        ref={menuRef}
+        className="context-menu"
+        style={{
+          position: "fixed",
+          top: adjustedY,
+          left: adjustedX,
+          zIndex: 9999,
+          backgroundColor: menuBg,
+          border: `1px solid ${menuBorder}`,
+          borderRadius: "4px",
+          boxShadow: "0 4px 12px rgba(0, 0, 0, 0.15)",
+          minWidth: "200px",
+          fontFamily: "system-ui, -apple-system, sans-serif",
+          fontSize: "14px",
+          userSelect: "none",
+          color: "#000000",
+        }}
+      >
+      {/* Background Section */}
       <div
         style={{
           padding: "8px 12px",
           fontWeight: "bold",
-          borderBottom: "1px solid #e0e0e0",
-          backgroundColor: "#f8f8f8",
-          color: "#666666",
+          borderBottom: `1px solid ${headerBorder}`,
+          backgroundColor: headerBg,
+          color: headerText,
         }}
       >
         Change Desktop Background
@@ -105,22 +152,67 @@ export function DesktopContextMenu({ isOpen, onClose, position }: DesktopContext
             alignItems: "center",
             backgroundColor: "transparent",
             transition: "background-color 0.1s ease",
+            color: "#000000",
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.backgroundColor = "#e6f3ff";
+            e.currentTarget.style.backgroundColor = itemHoverBg;
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.backgroundColor = "transparent";
           }}
         >
           {currentBackground === option.path && (
-            <span style={{ marginRight: "8px", color: "#0078d4" }}>✓</span>
+            <span style={{ marginRight: "8px", color: checkmarkColor }}>✓</span>
           )}
           <span style={{ marginLeft: currentBackground === option.path ? "0" : "24px" }}>
             {option.name}
           </span>
         </div>
       ))}
-    </div>
+
+      {/* Theme Section */}
+      <div
+        style={{
+          padding: "8px 12px",
+          fontWeight: "bold",
+          borderBottom: `1px solid ${headerBorder}`,
+          borderTop: `1px solid ${headerBorder}`,
+          backgroundColor: headerBg,
+          color: headerText,
+          marginTop: "4px",
+        }}
+      >
+        Change Theme
+      </div>
+      {themeOptions.map((option, index) => (
+        <div
+          key={option.value}
+          onClick={() => handleThemeChange(option.value)}
+          style={{
+            padding: "8px 12px",
+            cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            backgroundColor: "transparent",
+            transition: "background-color 0.1s ease",
+            color: "#000000",
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = itemHoverBg;
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = "transparent";
+          }}
+        >
+          {currentTheme === option.value && (
+            <span style={{ marginRight: "8px", color: checkmarkColor }}>✓</span>
+          )}
+          <span style={{ marginLeft: currentTheme === option.value ? "0" : "24px" }}>
+            {option.name}
+          </span>
+        </div>
+      ))}
+      </div>
+    </>
   );
 }
