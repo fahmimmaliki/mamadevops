@@ -10,7 +10,7 @@ export function BlackTerminalPage({
       bgColor="black"
       p="10px"
       flexDir="column"
-      color="white"
+      color="#ffffff"
       fontFamily="DOS VGA"
       height="auto"
       minHeight="100vh"
