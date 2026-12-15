@@ -78,7 +78,7 @@ export function makeMarkdownBasedApps(): Array<DesktopIcon> {
     {
       iconName: "puzzle.png",
       appName: "AppGuestBook",
-      title: "To-Dos",
+      title: "Guest Book",
       component: <AppGuestBook />,
     },
   ];
