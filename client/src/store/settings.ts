@@ -11,12 +11,16 @@ export type SettingsState = {
 
 const SETTINGS_KEY = "app-settings";
 
+// Wallpapers moved from .jpg/.jpeg/.png to .webp; fix paths saved before that.
+const migrateWallpaperPath = (path?: string) =>
+  path?.replace(/^(\/images\/desktop-bg\/[\w-]+)\.(?:jpe?g|png)$/, "$1.webp");
+
 const getInitialSettings = (): SettingsState => {
   if (typeof window === "undefined") {
     return {
       weatherWidgetEnabled: true,
       systemMonitorEnabled: true,
-      desktopBackground: "/images/desktop-bg/mamadevops-bg.jpeg",
+      desktopBackground: "/images/desktop-bg/mamadevops-bg.webp",
       theme: "debian",
     };
   }
@@ -29,7 +33,7 @@ const getInitialSettings = (): SettingsState => {
       return {
         weatherWidgetEnabled: parsed.weatherWidgetEnabled ?? true,
         systemMonitorEnabled: parsed.systemMonitorEnabled ?? true,
-        desktopBackground: parsed.desktopBackground ?? "/images/desktop-bg/mamadevops-bg.jpeg",
+        desktopBackground: migrateWallpaperPath(parsed.desktopBackground) ?? "/images/desktop-bg/mamadevops-bg.webp",
         theme: (parsed.theme ?? "debian") as ThemeType,
       };
     }
@@ -40,7 +44,7 @@ const getInitialSettings = (): SettingsState => {
   return {
     weatherWidgetEnabled: true,
     systemMonitorEnabled: true,
-    desktopBackground: "/images/desktop-bg/mamadevops-bg.jpeg",
+    desktopBackground: "/images/desktop-bg/mamadevops-bg.webp",
     theme: "debian" as ThemeType,
   };
 };

@@ -5,11 +5,11 @@ import type { RootState } from "@/store";
 import { setDesktopBackground, setTheme, type ThemeType } from "@/store/settings";
 
 const backgroundOptions = [
-  { name: "Mama DevOps", path: "/images/desktop-bg/mamadevops-bg.jpeg" },
-  { name: "Mama Background", path: "/images/desktop-bg/mama-bg.jpeg" },
-  { name: "Butterfly", path: "/images/desktop-bg/butterfly.jpg" },
-  { name: "Arch UWU", path: "/images/desktop-bg/arch-uwu.png" },
-  { name: "Debian UWU", path: "/images/desktop-bg/debian-uwu.png" },
+  { name: "Mama DevOps", path: "/images/desktop-bg/mamadevops-bg.webp" },
+  { name: "Mama Background", path: "/images/desktop-bg/mama-bg.webp" },
+  { name: "Butterfly", path: "/images/desktop-bg/butterfly.webp" },
+  { name: "Arch UWU", path: "/images/desktop-bg/arch-uwu.webp" },
+  { name: "Debian UWU", path: "/images/desktop-bg/debian-uwu.webp" },
 ];
 
 const themeOptions: { name: string; value: ThemeType }[] = [
