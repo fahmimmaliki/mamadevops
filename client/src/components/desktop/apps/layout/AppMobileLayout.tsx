@@ -47,7 +47,14 @@ export function AppMobileLayout({
             >
               {title}
             </Text>
-            <Flex alignItems="center" cursor="pointer" onClick={onClose}>
+            <Flex
+              as="button"
+              type="button"
+              aria-label="Close"
+              alignItems="center"
+              cursor="pointer"
+              onClick={onClose}
+            >
               <CloseIcon w="12px" h="12px" color="white" mr={5} />
             </Flex>
           </Flex>

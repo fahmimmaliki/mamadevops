@@ -1,6 +1,7 @@
 import { CloseIcon } from "@chakra-ui/icons";
 import { Flex, Icon, Text } from "@chakra-ui/react";
 import type { BackgroundProps } from "@chakra-ui/system";
+import { useEffect, useRef } from "react";
 import type { PointerEvent, PropsWithChildren } from "react";
 import { BiExitFullscreen, BiFullscreen } from "react-icons/bi";
 
@@ -24,13 +25,34 @@ export function AppDesktopLayoutContent({
   onClickFullscreen,
   onPointerDown,
 }: PropsWithChildren<AppDesktopLayoutContentProps>) {
+  const windowRef = useRef<HTMLDivElement>(null);
+
+  // Move keyboard/screen reader focus into the window when it opens
+  useEffect(() => {
+    // apps like the terminal focus themselves first; don't steal it
+    if (!windowRef.current?.contains(document.activeElement)) {
+      windowRef.current?.focus();
+    }
+  }, []);
+
   return (
     <Flex
+      ref={windowRef}
       w="100%"
       h={isFullScreen ? "100%" : "726px"}
       flexDir="column"
       pb={isFullScreen ? "2.1rem" : 4}
       className="app-window"
+      role="dialog"
+      aria-label={title}
+      tabIndex={-1}
+      outline="none"
+      onKeyDown={(e) => {
+        // the terminal needs Escape for itself
+        if (e.key === "Escape" && !(e.target as HTMLElement).closest(".xterm")) {
+          onClickClose();
+        }
+      }}
     >
       <Flex
         position="relative"
@@ -68,6 +90,9 @@ export function AppDesktopLayoutContent({
           borderTopRightRadius="10px"
         >
           <Flex
+            as="button"
+            type="button"
+            aria-label={isFullScreen ? "Exit fullscreen" : "Fullscreen"}
             alignItems="center"
             cursor="pointer"
             onClick={() => {
@@ -85,6 +110,9 @@ export function AppDesktopLayoutContent({
             />
           </Flex>
           <Flex
+            as="button"
+            type="button"
+            aria-label="Close"
             alignItems="center"
             cursor="pointer"
             onClick={onClickClose}
@@ -105,6 +133,8 @@ export function AppDesktopLayoutContent({
         minH="500px"
         cursor="default"
         className="app-window-content"
+        // focusable so keyboard users can scroll long content
+        tabIndex={0}
         border="1px solid"
         borderTop="none"
         borderColor="border"
