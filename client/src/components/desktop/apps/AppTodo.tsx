@@ -8,7 +8,7 @@ List of things that I want to implement in the future: (no promises and in no pa
 - ✅ Theme switcher (right-click the desktop or open Settings)
 - ✅ Blog reader from the desktop
 - ✅ Accessibility support: keyboard navigation and screen reader labels for desktop icons and the taskbar
-- Accessibility support: keyboard and screen reader support inside the app windows
+- ✅ Accessibility support: app windows are labelled, take focus when opened and close with Escape
 `;
 
 export function AppTodo() {
