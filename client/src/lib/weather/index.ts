@@ -6,14 +6,8 @@ export type {
   Coordinates,
   WeatherCondition,
   MainWeatherData,
-  Wind,
-  Clouds,
-  Rain,
-  Snow,
-  Sys,
   CurrentWeather,
   ForecastItem,
-  ForecastCity,
   WeatherForecast,
   LocationData,
   WeatherDataState,
@@ -46,7 +40,7 @@ export {
 } from '../useWeatherAutoUpdate';
 
 // Constants
-export const WEATHER_API_BASE_URL = 'https://api.openweathermap.org/data/2.5';
+export const WEATHER_API_BASE_URL = 'https://api.open-meteo.com/v1';
 export const LOCATION_API_BASE_URL = 'https://ipapi.co/json/';
 export const DEFAULT_CACHE_DURATION = 10 * 60 * 1000; // 10 minutes
 export const DEFAULT_LOCATION_CACHE_DURATION = 60 * 60 * 1000; // 1 hour
