@@ -46,12 +46,10 @@ function setCachedData(key: string, data: any): void {
     const firstKey = cache.keys().next().value;
     if (firstKey) {
       cache.delete(firstKey);
-      console.log(`[Weather API] Cache size limit reached, removed oldest entry: ${firstKey}`);
     }
   }
 
   cache.set(key, { data, timestamp: Date.now() });
-  console.log(`[Weather API] Cache now has ${cache.size} entries`);
 }
 
 /**
@@ -63,32 +61,26 @@ async function fetchWithErrorHandling<T>(
   cacheDuration: number = CACHE_DURATION
 ): Promise<ApiResponse<T>> {
   try {
-    console.log(`[Weather API] Fetching: ${url}`);
 
     // Check cache first
     if (cacheKey) {
       const cachedData = getCachedData<T>(cacheKey, cacheDuration);
       if (cachedData) {
-        console.log(`[Weather API] Cache hit for: ${cacheKey}`);
         return { data: cachedData, error: null, loading: false };
       }
-      console.log(`[Weather API] Cache miss for: ${cacheKey}`);
     }
 
     const response = await fetch(url);
-    console.log(`[Weather API] Response status: ${response.status}`);
 
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
     const data: T = await response.json();
-    console.log(`[Weather API] Data received:`, data);
 
     // Cache the result
     if (cacheKey) {
       setCachedData(cacheKey, data);
-      console.log(`[Weather API] Cached data for: ${cacheKey}`);
     }
 
     return { data, error: null, loading: false };

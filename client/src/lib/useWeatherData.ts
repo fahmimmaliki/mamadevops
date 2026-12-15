@@ -40,7 +40,6 @@ export function useWeatherData(
    * Fetch weather data by coordinates
    */
   const fetchWeatherByCoordinates = useCallback(async (coords: Coordinates) => {
-    console.log('[Weather Data] Fetching by coordinates:', coords);
     setLoading(true);
     setError(null);
 
@@ -51,8 +50,6 @@ export function useWeatherData(
         fetchWeatherForecast(coords),
       ]);
 
-      console.log('[Weather Data] Current response:', currentResponse);
-      console.log('[Weather Data] Forecast response:', forecastResponse);
 
       // Handle current weather response
       if (currentResponse.error) {
@@ -60,7 +57,6 @@ export function useWeatherData(
         setError(`Current weather: ${currentResponse.error}`);
         setCurrent(null);
       } else {
-        console.log('[Weather Data] Current weather data:', currentResponse.data);
         setCurrent(currentResponse.data);
       }
 
@@ -72,14 +68,12 @@ export function useWeatherData(
         }
         setForecast(null);
       } else {
-        console.log('[Weather Data] Forecast data:', forecastResponse.data);
         setForecast(forecastResponse.data);
       }
 
       // Clear error if both succeeded
       if (!currentResponse.error && !forecastResponse.error) {
         setError(null);
-        console.log('[Weather Data] Both requests successful');
       }
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Failed to fetch weather data';
@@ -89,7 +83,6 @@ export function useWeatherData(
       setForecast(null);
     } finally {
       setLoading(false);
-      console.log('[Weather Data] Fetch completed');
     }
   }, []);
 

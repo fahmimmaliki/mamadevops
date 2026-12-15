@@ -18,20 +18,17 @@ export function useLocation(): LocationState & {
    * Fetch user location from IP geolocation service
    */
   const fetchLocation = useCallback(async () => {
-    console.log('[Location] Starting location fetch');
     setLoading(true);
     setError(null);
 
     try {
       const response = await fetchUserLocation();
-      console.log('[Location] Location response:', response);
 
       if (response.error) {
         console.error('[Location] Error:', response.error);
         setError(response.error);
         setLocation(null);
       } else {
-        console.log('[Location] Location data:', response.data);
         setLocation(response.data);
         setError(null);
       }
@@ -42,7 +39,6 @@ export function useLocation(): LocationState & {
       setLocation(null);
     } finally {
       setLoading(false);
-      console.log('[Location] Fetch completed');
     }
   }, []);
 

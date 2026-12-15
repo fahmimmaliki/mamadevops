@@ -47,12 +47,10 @@ export function useWeatherAutoUpdate(
    * Force an immediate update
    */
   const forceUpdate = useCallback(async () => {
-    console.log('[Auto Update] Force update triggered');
     try {
       await refetch();
       lastUpdateRef.current = new Date();
       nextUpdateRef.current = new Date(Date.now() + interval);
-      console.log('[Auto Update] Force update completed');
 
       if (onUpdate) {
         await onUpdate();
@@ -66,7 +64,6 @@ export function useWeatherAutoUpdate(
    * Start automatic updates
    */
   const startAutoUpdate = useCallback(() => {
-    console.log('[Auto Update] Starting auto-update with interval:', interval);
     if (intervalRef.current) {
       clearInterval(intervalRef.current);
     }
@@ -78,12 +75,10 @@ export function useWeatherAutoUpdate(
     intervalRef.current = setInterval(async () => {
       if (!isActiveRef.current) return;
 
-      console.log('[Auto Update] Auto-update triggered');
       try {
         await refetch();
         lastUpdateRef.current = new Date();
         nextUpdateRef.current = new Date(Date.now() + interval);
-        console.log('[Auto Update] Auto-update completed');
 
         if (onUpdate) {
           await onUpdate();
