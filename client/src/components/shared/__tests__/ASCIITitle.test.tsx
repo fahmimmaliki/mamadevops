@@ -1,5 +1,5 @@
-import { ASCIITitle } from '../ASCIITitle';
 import { render } from '@/__tests__/test-utils';
+import { ASCIITitle } from '../ASCIITitle';
 
 describe('ASCIITitle', () => {
   it('renders the ASCII art title in a <pre> after mount', () => {
