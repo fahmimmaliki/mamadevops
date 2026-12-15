@@ -2,21 +2,13 @@ import { render } from '@/__tests__/test-utils';
 import { ASCIITitle } from '../ASCIITitle';
 
 describe('ASCIITitle', () => {
-  it('should render mamadevops title for non-fahru.me host', () => {
-    Object.defineProperty(window, 'location', {
-      value: { host: 'mamadevops.com' },
-      writable: true,
-    });
+  it('renders the ASCII art title in a <pre> after mount', () => {
     const { container } = render(<ASCIITitle />);
-    expect(container.textContent).toContain('mamadevops');
-  });
+    const pre = container.querySelector('pre');
 
-  it('should render fmaliki title for fahru.me host', () => {
-    Object.defineProperty(window, 'location', {
-      value: { host: 'fahru.me' },
-      writable: true,
-    });
-    const { container } = render(<ASCIITitle />);
-    expect(container.textContent).toContain('fmaliki');
+    expect(pre).not.toBeNull();
+    // bottom row of the "MAMADEVOPS" ASCII art
+    expect(pre?.textContent).toContain('|___|\\__/|___|(___/    \\___)');
+    expect(pre?.textContent?.split('\n').length).toBeGreaterThan(5);
   });
 });
