@@ -99,7 +99,7 @@ export function WeatherCurrent({ weatherData }: WeatherCurrentProps) {
             Humidity: {current.main.humidity}%
           </Text>
           <Text fontSize="sm" color="gray.600">
-            Wind: {current.wind.speed} m/s
+            Wind: {units === 'imperial' ? `${Math.round(current.wind.speed * 2.237)} mph` : `${current.wind.speed} m/s`}
           </Text>
         </VStack>
       </HStack>

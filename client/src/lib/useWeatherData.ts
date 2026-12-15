@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   CurrentWeather,
   WeatherForecast,
@@ -18,13 +18,19 @@ import { useLocation } from './useLocation';
  * Handles both current weather and forecast data
  */
 export function useWeatherData(
-  coordinates?: Coordinates | null,
+  coordinatesInput?: Coordinates | null,
   cityName?: string
 ): WeatherDataState & {
   refetch: () => Promise<void>;
   fetchByCity: (city: string) => Promise<void>;
   clearCache: () => void;
 } {
+  const lat = coordinatesInput?.lat;
+  const lon = coordinatesInput?.lon;
+  const coordinates = useMemo(
+    () => (lat != null && lon != null ? { lat, lon } : null),
+    [lat, lon]
+  );
   const [current, setCurrent] = useState<CurrentWeather | null>(null);
   const [forecast, setForecast] = useState<WeatherForecast | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
@@ -61,7 +67,7 @@ export function useWeatherData(
       // Handle forecast response
       if (forecastResponse.error) {
         console.error('[Weather Data] Forecast error:', forecastResponse.error);
-        if (!error) {
+        if (!currentResponse.error) {
           setError(`Forecast: ${forecastResponse.error}`);
         }
         setForecast(null);
@@ -85,7 +91,7 @@ export function useWeatherData(
       setLoading(false);
       console.log('[Weather Data] Fetch completed');
     }
-  }, [error]);
+  }, []);
 
   /**
    * Fetch weather data by city name
@@ -111,7 +117,7 @@ export function useWeatherData(
 
       // Handle forecast response
       if (forecastResponse.error) {
-        if (!error) {
+        if (!currentResponse.error) {
           setError(`Forecast: ${forecastResponse.error}`);
         }
         setForecast(null);
@@ -131,7 +137,7 @@ export function useWeatherData(
     } finally {
       setLoading(false);
     }
-  }, [error]);
+  }, []);
 
   /**
    * Refetch current weather data

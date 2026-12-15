@@ -37,6 +37,7 @@ export function useWeatherAutoUpdate(
     onUpdate,
   } = options;
 
+  const { refetch } = weatherData;
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const isActiveRef = useRef<boolean>(false);
   const lastUpdateRef = useRef<Date | null>(null);
@@ -48,7 +49,7 @@ export function useWeatherAutoUpdate(
   const forceUpdate = useCallback(async () => {
     console.log('[Auto Update] Force update triggered');
     try {
-      await weatherData.refetch();
+      await refetch();
       lastUpdateRef.current = new Date();
       nextUpdateRef.current = new Date(Date.now() + interval);
       console.log('[Auto Update] Force update completed');
@@ -59,7 +60,7 @@ export function useWeatherAutoUpdate(
     } catch (error) {
       console.error('[Auto Update] Failed to force update weather data:', error);
     }
-  }, [weatherData, interval, onUpdate]);
+  }, [refetch, interval, onUpdate]);
 
   /**
    * Start automatic updates
@@ -79,7 +80,7 @@ export function useWeatherAutoUpdate(
 
       console.log('[Auto Update] Auto-update triggered');
       try {
-        await weatherData.refetch();
+        await refetch();
         lastUpdateRef.current = new Date();
         nextUpdateRef.current = new Date(Date.now() + interval);
         console.log('[Auto Update] Auto-update completed');
@@ -91,7 +92,7 @@ export function useWeatherAutoUpdate(
         console.error('[Auto Update] Failed to auto-update weather data:', error);
       }
     }, interval);
-  }, [weatherData, interval, onUpdate]);
+  }, [refetch, interval, onUpdate]);
 
   /**
    * Stop automatic updates

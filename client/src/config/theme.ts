@@ -6,6 +6,7 @@ export const themeConfigs = {
   light: {
     colors: {
       primary: "#2563eb", // Bright blue
+      onPrimary: "#ffffff",
       secondary: "#1d4ed8",
       background: "#fafafa", // Soft white background
       surface: "#ffffff",
@@ -47,13 +48,14 @@ export const themeConfigs = {
   },
   dark: {
     colors: {
-      primary: "#2563eb", // Dark blue for better visibility on light surfaces
+      primary: "#2563eb",
+      onPrimary: "#ffffff",
       secondary: "#1d4ed8",
       background: "#000000", // Pure black background
-      surface: "#ffffff", // Light surface for app window content
-      text: "#ffffff", // White text for optimal readability on dark backgrounds
-      textSecondary: "#4a5568", // Medium gray for secondary text on light surfaces
-      border: "#e2e8f0", // Light gray border for visibility on light surfaces
+      surface: "#1a202c", // Dark surface so white text stays readable in app windows
+      text: "#ffffff",
+      textSecondary: "#a0aec0",
+      border: "#4a5568",
       accent: "#f59e0b", // Warm amber accent
       success: "#10b981",
       warning: "#f59e0b",
@@ -90,10 +92,11 @@ export const themeConfigs = {
   debian: {
     colors: {
       primary: "#dad7cd", // Soft beige
+      onPrimary: "#3d3934",
       secondary: "#c4bfb7",
       background: "#f8f6f0", // Warm cream background
       surface: "#f0ede6",
-      text: "#8b8680", // Warm grey text for appropriate contrast on light background
+      text: "#5c5650", // Warm dark grey, 6.7:1 on background
       textSecondary: "#6b6b6b", // Medium gray for secondary text
       border: "#d4d0c8", // Light beige border
       accent: "#a89f8d", // Muted brown accent
@@ -101,10 +104,6 @@ export const themeConfigs = {
       warning: "#d4a017",
       error: "#c1666b",
       info: "#5a7d9a",
-      debian: {
-        500: "#dad7cd", // Soft beige
-        600: "#c4bfb7",
-      },
     },
     fonts: {
       body: "system-ui, -apple-system, sans-serif",
@@ -136,11 +135,12 @@ export const themeConfigs = {
   arch: {
     colors: {
       primary: "#bde0fe", // Light blue
+      onPrimary: "#1e40af",
       secondary: "#a8d5f9",
       background: "#ffffff", // Pure white
       surface: "#f8fafc",
       text: "#1e40af", // Dark blue for good contrast on light background
-      textSecondary: "#3b82f6", // Medium blue for secondary text
+      textSecondary: "#1d4ed8", // Darker blue, 3.7:1 failed AA
       border: "#dbeafe", // Very light blue border
       accent: "#60a5fa", // Medium blue accent
       success: "#10b981",
@@ -178,11 +178,12 @@ export const themeConfigs = {
   mama: {
     colors: {
       primary: "#cdb4db", // Soft lavender
+      onPrimary: "#3b1f6e",
       secondary: "#b794c4",
       background: "#ffffff", // Pure white
       surface: "#f8f5fa",
       text: "#6b46c1", // Deep purple for good contrast on light background
-      textSecondary: "#8b5cf6", // Medium purple for secondary text
+      textSecondary: "#7c3aed", // Darker purple, 4.2:1 failed AA
       border: "#e9d5ff", // Very light purple border
       accent: "#a855f7", // Bright purple accent
       success: "#10b981",

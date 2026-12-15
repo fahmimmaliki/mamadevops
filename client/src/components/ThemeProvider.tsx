@@ -2,7 +2,7 @@ import { ChakraProvider, extendTheme } from "@chakra-ui/react";
 import { useSelector } from "react-redux";
 import { PropsWithChildren } from "react";
 import type { RootState } from "@/store";
-import { themeConfigs } from "@/config/theme";
+import baseTheme, { themeConfigs } from "@/config/theme";
 
 export function ThemeProvider({
   children,
@@ -13,6 +13,7 @@ export function ThemeProvider({
 
   const themeConfig = themeConfigs[currentTheme as keyof typeof themeConfigs] || themeConfigs.debian;
 
+  // base theme keeps the shared `debian` palette that many components use as colorScheme
   const dynamicTheme = extendTheme({
     colors: themeConfig.colors,
     fonts: themeConfig.fonts,
@@ -21,26 +22,6 @@ export function ThemeProvider({
         body: {
           bg: themeConfig.colors.background,
           color: themeConfig.colors.text,
-        },
-        // Ensure all text has proper contrast
-        "*": {
-          color: themeConfig.colors.text,
-        },
-        // Specific component overrides for better visibility
-        ".chakra-text, .chakra-heading, p, span, div, label": {
-          color: themeConfig.colors.text,
-        },
-        ".chakra-button": {
-          color: themeConfig.colors.text,
-          bg: themeConfig.colors.surface,
-          borderColor: themeConfig.colors.border,
-          _hover: {
-            bg: themeConfig.colors.primary,
-            color: themeConfig.colors.background,
-          },
-          _focus: {
-            boxShadow: `0 0 0 3px ${themeConfig.colors.primary}33`,
-          },
         },
         ".chakra-input, .chakra-select, .chakra-textarea": {
           color: themeConfig.colors.text,
@@ -63,11 +44,11 @@ export function ThemeProvider({
           color: themeConfig.colors.text,
           _hover: {
             bg: themeConfig.colors.primary,
-            color: themeConfig.colors.background,
+            color: themeConfig.colors.onPrimary,
           },
           _focus: {
             bg: themeConfig.colors.primary,
-            color: themeConfig.colors.background,
+            color: themeConfig.colors.onPrimary,
           },
         },
         // Desktop specific styling with high contrast
@@ -86,7 +67,7 @@ export function ThemeProvider({
           color: themeConfig.colors.text,
           _hover: {
             bg: themeConfig.colors.primary,
-            color: themeConfig.colors.background,
+            color: themeConfig.colors.onPrimary,
           },
         },
         // Context menu specific styling - FORCE black text for visibility
@@ -105,14 +86,6 @@ export function ThemeProvider({
           color: "#333333 !important",
           backgroundColor: "#f8f8f8 !important",
           borderColor: "#e0e0e0 !important",
-        },
-        // Override any global styles for the context menu
-        "div[style*='position: fixed'][style*='z-index: 9999']": {
-          color: "#000000 !important",
-          backgroundColor: "#ffffff !important",
-        },
-        "div[style*='position: fixed'][style*='z-index: 9999'] *": {
-          color: "#000000 !important",
         },
         // App window borders - ensure they follow theme colors
         ".app-window": {
@@ -160,7 +133,7 @@ export function ThemeProvider({
         variants: {
           solid: {
             bg: themeConfig.colors.primary,
-            color: themeConfig.colors.background,
+            color: themeConfig.colors.onPrimary,
             _hover: {
               bg: themeConfig.colors.secondary,
             },
@@ -211,7 +184,7 @@ export function ThemeProvider({
         },
       },
     },
-  });
+  }, baseTheme);
 
   return <ChakraProvider theme={dynamicTheme}>{children}</ChakraProvider>;
 }
