@@ -218,6 +218,68 @@ export const themeConfigs = {
       ],
     },
   },
+  // Hyprland "unixporn" rice: Catppuccin Mocha palette (MIT), floating bar, blur, glowing borders
+  hyprland: {
+    colors: {
+      primary: "#313244", // bars and window headers
+      onPrimary: "#cdd6f4",
+      secondary: "#45475a", // hover
+      background: "#11111b",
+      surface: "#1e1e2e", // window content
+      text: "#cdd6f4",
+      textSecondary: "#a6adc8",
+      border: "#cba6f7", // mauve "active border"
+      accent: "#89b4fa",
+      success: "#a6e3a1",
+      warning: "#f9e2af",
+      error: "#f38ba8",
+      info: "#89b4fa",
+    },
+    fonts: {
+      // no webfont download: uses a dev font if installed, else the OS monospace
+      body: '"JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+      heading: '"JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+    },
+    // !important: these override per-component Chakra styles, only while this theme is active
+    globalStyles: {
+      ".taskbar": {
+        margin: "8px 8px 0",
+        width: "calc(100% - 16px) !important",
+        borderRadius: "12px",
+        border: "2px solid #cba6f7 !important",
+        backgroundColor: "rgba(30, 30, 46, 0.75) !important",
+        backdropFilter: "blur(12px)",
+        boxShadow: "0 0 12px rgba(203, 166, 247, 0.35)",
+      },
+      ".start-menu": {
+        backgroundColor: "rgba(30, 30, 46, 0.85) !important",
+        backdropFilter: "blur(12px)",
+        border: "2px solid #cba6f7",
+        borderRadius: "12px",
+      },
+      ".app-window": {
+        filter: "drop-shadow(0 0 10px rgba(203, 166, 247, 0.35))",
+      },
+      ".app-window-header": {
+        backgroundColor: "rgba(49, 50, 68, 0.85) !important",
+        backdropFilter: "blur(12px)",
+        borderWidth: "2px",
+      },
+      ".app-window-content": {
+        backgroundColor: "rgba(30, 30, 46, 0.92) !important",
+        backdropFilter: "blur(12px)",
+        borderWidth: "2px",
+      },
+    },
+    terminal: {
+      background: "#1e1e2e",
+      foreground: "#cdd6f4",
+      ansi: [
+        "#45475a", "#f38ba8", "#a6e3a1", "#f9e2af", "#89b4fa", "#f5c2e7", "#94e2d5", "#bac2de",
+        "#585b70", "#f38ba8", "#a6e3a1", "#f9e2af", "#89b4fa", "#f5c2e7", "#94e2d5", "#a6adc8",
+      ],
+    },
+  },
 };
 
 // 2. Call `extendTheme` and pass your custom values

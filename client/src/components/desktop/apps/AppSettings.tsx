@@ -100,6 +100,7 @@ export function AppSettings() {
             <option value="debian">Debian</option>
             <option value="arch">Arch</option>
             <option value="mama">Mama</option>
+            <option value="hyprland">Hyprland</option>
           </Select>
         </FormControl>
 

@@ -123,6 +123,7 @@ export function ThemeProvider({
         ".time-widget *": {
           color: themeConfig.colors.text,
         },
+        ...((themeConfig as { globalStyles?: Record<string, object> }).globalStyles ?? {}),
       },
     },
     components: {

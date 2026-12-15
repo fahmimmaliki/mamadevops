@@ -18,6 +18,7 @@ const themeOptions: { name: string; value: ThemeType }[] = [
   { name: "Debian", value: "debian" },
   { name: "Arch", value: "arch" },
   { name: "Mama", value: "mama" },
+  { name: "Hyprland", value: "hyprland" },
 ];
 
 interface DesktopContextMenuProps {

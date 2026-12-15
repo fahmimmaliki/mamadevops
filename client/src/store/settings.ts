@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-export type ThemeType = 'light' | 'dark' | 'debian' | 'arch' | 'mama';
+export type ThemeType = 'light' | 'dark' | 'debian' | 'arch' | 'mama' | 'hyprland';
 
 export type SettingsState = {
   weatherWidgetEnabled: boolean;
