@@ -1,10 +1,9 @@
 import js from "@eslint/js";
 import typescriptEslint from "@typescript-eslint/eslint-plugin";
 import typescriptParser from "@typescript-eslint/parser";
-import reactPlugin from "eslint-plugin-react";
-import importPlugin from "eslint-plugin-import";
 import prettierConfig from "eslint-config-prettier";
-import nextConfig from "eslint-config-next";
+import importPlugin from "eslint-plugin-import";
+import reactPlugin from "eslint-plugin-react";
 
 export default [
   js.configs.recommended,
@@ -18,11 +17,6 @@ export default [
         },
         ecmaVersion: "latest",
         sourceType: "module",
-      },
-      globals: {
-        ...js.configs.recommended.languageOptions.globals,
-        browser: true,
-        es2021: true,
       },
     },
     plugins: {
@@ -49,6 +43,8 @@ export default [
         },
       ],
       "react/react-in-jsx-scope": "off",
+      // TypeScript already reports undefined names (typescript-eslint recommends this)
+      "no-undef": "off",
     },
     settings: {
       "import/resolver": {
@@ -61,7 +57,13 @@ export default [
   },
   prettierConfig,
   {
+    // Node scripts and Jest module isolation need require()
+    files: ["scripts/**", "**/__tests__/**"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
+  {
     ignores: [
+      "next-env.d.ts",
       ".next/",
       "node_modules/",
       "coverage/",
