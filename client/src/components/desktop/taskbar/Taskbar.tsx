@@ -3,11 +3,11 @@ import { Suspense, lazy } from "react";
 import { TaskbarAppMenu } from "@/components/desktop/taskbar/TaskbarAppMenu";
 import { TaskbarAppMenuButton } from "@/components/desktop/taskbar/TaskbarAppMenuButton";
 import { TaskbarAppSimpleClock } from "@/components/desktop/taskbar/TaskbarAppSimpleClock";
+import { TaskbarSystemIcon } from "@/components/desktop/taskbar/TaskbarSystemIcon";
+import { TaskbarSystemWidget } from "@/components/desktop/taskbar/TaskbarSystemWidget";
 import { TaskbarTimeWidget } from "@/components/desktop/taskbar/TaskbarTimeWidget";
 import { TaskbarWeatherIcon } from "@/components/desktop/taskbar/TaskbarWeatherIcon";
 import { TaskbarWifiIcon } from "@/components/desktop/taskbar/TaskbarWifiIcon";
-import { TaskbarSystemIcon } from "@/components/desktop/taskbar/TaskbarSystemIcon";
-import { TaskbarSystemWidget } from "@/components/desktop/taskbar/TaskbarSystemWidget";
 import height from "@/lib/height";
 import zIndex from "@/lib/zIndex";
 

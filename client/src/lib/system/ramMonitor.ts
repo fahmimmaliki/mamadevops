@@ -2,14 +2,15 @@ import { SystemMetrics } from './types';
 
 export function getRAMUsage(): SystemMetrics['ram'] {
   if ('memory' in performance) {
-    const mem = (performance as any).memory;
+    // non-standard, Chromium only
+    const mem = (performance as Performance & { memory: { usedJSHeapSize: number; jsHeapSizeLimit: number } }).memory;
     const used = mem.usedJSHeapSize / 1024 / 1024; // MB
     const total = mem.jsHeapSizeLimit / 1024 / 1024; // MB
     const usage = (used / total) * 100;
 
     return { used, total, usage };
   } else if ('deviceMemory' in navigator) {
-    const total = (navigator as any).deviceMemory * 1024; // GB to MB
+    const total = (navigator as Navigator & { deviceMemory: number }).deviceMemory * 1024; // GB to MB
     // Estimate used as 50% for fallback
     const used = total * 0.5;
     const usage = 50;

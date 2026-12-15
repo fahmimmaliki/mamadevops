@@ -1,12 +1,12 @@
 import { Flex, VStack, Text, Divider, Spinner, Center } from "@chakra-ui/react";
-import { useSelector } from "react-redux";
 import { lazy, Suspense } from "react";
+import { useSelector } from "react-redux";
 import height from "@/lib/height";
+import { useSystemMonitor } from "@/lib/system";
 import zIndex from "@/lib/zIndex";
 import { RootState } from "@/store";
-import { TaskbarState } from "@/store/taskbar";
 import { SettingsState } from "@/store/settings";
-import { useSystemMonitor } from "@/lib/system";
+import { TaskbarState } from "@/store/taskbar";
 
 // Lazy load system monitor components
 const CPUMonitor = lazy(() => import("./CPUMonitor").then(module => ({ default: module.CPUMonitor })));

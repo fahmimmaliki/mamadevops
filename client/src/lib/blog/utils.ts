@@ -9,7 +9,7 @@ export function calculateReadingTime(content: string): number {
 
   // Remove markdown formatting and HTML tags for accurate word count
   const cleanContent = content
-    .replace(/[#*_`~\[\]()]/g, '') // Remove markdown symbols
+    .replace(/[#*_`~[\]()]/g, '') // Remove markdown symbols
     .replace(/<[^>]*>/g, '') // Remove HTML tags
     .replace(/\n+/g, ' ') // Replace newlines with spaces
     .trim();
@@ -34,7 +34,7 @@ export function formatReadingTime(minutes: number): string {
 export function generateExcerpt(content: string, maxLength = 160): string {
   // Remove markdown formatting and HTML tags
   const cleanContent = content
-    .replace(/[#*_`~\[\]()]/g, '')
+    .replace(/[#*_`~[\]()]/g, '')
     .replace(/<[^>]*>/g, '')
     .replace(/\n+/g, ' ')
     .trim();

@@ -1,4 +1,4 @@
-import React from 'react';
+import { TimeIcon, ViewIcon } from '@chakra-ui/icons';
 import {
   Box,
   Heading,
@@ -11,7 +11,7 @@ import {
   Icon,
   Image,
 } from '@chakra-ui/react';
-import { TimeIcon, ViewIcon } from '@chakra-ui/icons';
+import React from 'react';
 import { BlogPost } from '@/lib/blog';
 import { formatDate, formatReadingTime } from '@/lib/blog';
 

@@ -18,7 +18,7 @@ export function getCPUUsage(): SystemMetrics['cpu'] {
           }
         });
         observer.observe({ entryTypes: ['longtask'] });
-      } catch (e) {
+      } catch {
         // Fallback if longtask not supported
         return { usage: Math.random() * 50 + 10, cores }; // Simulated 10-60%
       }

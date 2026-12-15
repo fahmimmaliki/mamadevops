@@ -1,10 +1,10 @@
 import { Divider, Flex, Text } from "@chakra-ui/react";
 import { useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "@/store";
-import { TaskbarState, setTaskbarMenu } from "@/store/taskbar";
-import { SettingsState } from "@/store/settings";
 import { useSystemMonitor } from "@/lib/system";
+import { RootState } from "@/store";
+import { SettingsState } from "@/store/settings";
+import { TaskbarState, setTaskbarMenu } from "@/store/taskbar";
 
 export function TaskbarSystemIcon() {
   const dispatch = useDispatch();

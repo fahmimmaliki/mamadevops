@@ -1,6 +1,6 @@
-import type { BlogPost, BlogSource } from './types';
 import { DevToApiClient } from './devtoApi';
 import { MarkdownParser } from './markdownParser';
+import type { BlogPost, BlogSource } from './types';
 
 export class BlogServiceError extends Error {
   constructor(message: string, public source?: string) {

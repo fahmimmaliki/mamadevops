@@ -1,4 +1,4 @@
-import React from 'react';
+import { ChevronLeftIcon, ChevronRightIcon } from '@chakra-ui/icons';
 import {
   HStack,
   Button,
@@ -6,7 +6,7 @@ import {
   IconButton,
   useColorModeValue,
 } from '@chakra-ui/react';
-import { ChevronLeftIcon, ChevronRightIcon } from '@chakra-ui/icons';
+import React from 'react';
 
 export interface BlogNavigationProps {
   currentPage: number;

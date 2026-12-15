@@ -1,11 +1,11 @@
 import { Flex } from "@chakra-ui/react";
 import { useSelector } from "react-redux";
 import height from "@/lib/height";
+import { useWeatherDataWithLocationAndAutoUpdate } from "@/lib/useWeatherAutoUpdate";
 import zIndex from "@/lib/zIndex";
 import { RootState } from "@/store";
-import { TaskbarState } from "@/store/taskbar";
 import { SettingsState } from "@/store/settings";
-import { useWeatherDataWithLocationAndAutoUpdate } from "@/lib/useWeatherAutoUpdate";
+import { TaskbarState } from "@/store/taskbar";
 import { WeatherCurrent } from "./WeatherCurrent";
 import { WeatherForecast } from "./WeatherForecast";
 import { WeatherSettings } from "./WeatherSettings";

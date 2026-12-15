@@ -1,8 +1,8 @@
 import { ChakraProvider, extendTheme } from "@chakra-ui/react";
-import { useSelector } from "react-redux";
 import { PropsWithChildren } from "react";
-import type { RootState } from "@/store";
+import { useSelector } from "react-redux";
 import baseTheme, { themeConfigs } from "@/config/theme";
+import type { RootState } from "@/store";
 
 export function ThemeProvider({
   children,

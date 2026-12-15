@@ -5,7 +5,7 @@ function loadInitialBackground(saved?: string) {
   }
   let bg = '';
   jest.isolateModules(() => {
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
+     
     const reducer = require('../settings').default;
     bg = reducer(undefined, { type: '@@init' }).desktopBackground;
   });

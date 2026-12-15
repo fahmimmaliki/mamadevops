@@ -13,6 +13,7 @@ import { AppWorkHistory } from "@/components/desktop/apps/AppWorkHistory";
 // Lazy load heavy components
 const AppSettings = lazy(() => import("@/components/desktop/apps/AppSettings").then(module => ({ default: module.AppSettings })));
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- only used to derive the App type
 const apps = [
   "DesktopMainView",
   "AppTerminal",

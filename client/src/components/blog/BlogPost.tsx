@@ -1,4 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+import {
+  ArrowBackIcon,
+  TimeIcon,
+  ExternalLinkIcon,
+  CloseIcon,
+} from '@chakra-ui/icons';
 import {
   Box,
   Heading,
@@ -12,19 +17,13 @@ import {
   useColorModeValue,
   Progress,
   Divider,
-  Flex,
   Spacer,
   Image,
 } from '@chakra-ui/react';
-import {
-  ArrowBackIcon,
-  TimeIcon,
-  ExternalLinkIcon,
-  CloseIcon,
-} from '@chakra-ui/icons';
+import React, { useState, useEffect, useRef } from 'react';
+import { Markdown } from '@/components/shared/Markdown';
 import { BlogPost as BlogPostType } from '@/lib/blog';
 import { formatDate, formatReadingTime } from '@/lib/blog';
-import { Markdown } from '@/components/shared/Markdown';
 
 export interface BlogPostProps {
   post: BlogPostType;

@@ -72,7 +72,7 @@ export class MarkdownParser {
    */
   private static parseYAML(content: string): MarkdownPost['frontmatter'] {
     const lines = content.split('\n');
-    const result: any = {};
+    const result: Record<string, unknown> = {};
 
     for (const line of lines) {
       const trimmed = line.trim();
@@ -151,7 +151,7 @@ export class MarkdownParser {
     const wordsPerMinute = 200;
     // Remove markdown formatting for word count
     const cleanContent = content
-      .replace(/[#*_`~\[\]()]/g, '') // Remove markdown symbols
+      .replace(/[#*_`~[\]()]/g, '') // Remove markdown symbols
       .replace(/\n+/g, ' ') // Replace newlines with spaces
       .trim();
     const words = cleanContent.split(/\s+/).filter(word => word.length > 0).length;

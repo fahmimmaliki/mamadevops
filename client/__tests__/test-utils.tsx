@@ -1,6 +1,6 @@
-import React, { ReactElement } from 'react';
-import { render, RenderOptions } from '@testing-library/react';
 import { ChakraProvider } from '@chakra-ui/react';
+import { render, RenderOptions } from '@testing-library/react';
+import React, { ReactElement } from 'react';
 import theme from '@/config/theme';
 
 const AllTheProviders: React.FC<{ children: React.ReactNode }> = ({ children }) => {

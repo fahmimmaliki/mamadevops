@@ -1,8 +1,8 @@
 import { Flex, Text, Image, Spinner, VStack, HStack } from "@chakra-ui/react";
 import { useSelector } from "react-redux";
+import { WeatherDataState } from "@/lib/weather/types";
 import { RootState } from "@/store";
 import { WeatherState } from "@/store/weather";
-import { WeatherDataState } from "@/lib/weather/types";
 
 interface WeatherCurrentProps {
   weatherData: WeatherDataState & {

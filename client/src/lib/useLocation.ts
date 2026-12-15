@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
-import { LocationData, LocationState } from './weather/types';
 import { fetchUserLocation } from './weather/api';
+import { LocationData, LocationState } from './weather/types';
 
 /**
  * Custom hook for fetching and managing user location data

@@ -1,12 +1,12 @@
 import { useCallback } from "react";
 import { useDispatch } from "react-redux";
+import { BlogApp } from "@/components/blog";
 import { AppLayout } from "@/components/desktop/apps/layout/AppLayout";
 import type { App } from "@/lib/apps/apps";
 import {
   setActiveDesktopApp as setActiveDesktopAppAction,
   SetActiveDesktopAppAction,
 } from "@/store/desktop";
-import { BlogApp } from "@/components/blog";
 
 export function AppBlog() {
   const dispatch = useDispatch();

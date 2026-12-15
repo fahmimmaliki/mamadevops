@@ -1,17 +1,17 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import {
-  CurrentWeather,
-  WeatherForecast,
-  Coordinates,
-  WeatherDataState,
-} from './weather/types';
+import { useLocation } from './useLocation';
 import {
   fetchCurrentWeather,
   fetchWeatherForecast,
   fetchWeatherByCity,
   fetchForecastByCity,
 } from './weather/api';
-import { useLocation } from './useLocation';
+import {
+  CurrentWeather,
+  WeatherForecast,
+  Coordinates,
+  WeatherDataState,
+} from './weather/types';
 
 /**
  * Custom hook for fetching and managing weather data

@@ -1,8 +1,8 @@
 import { useReducer, useEffect, useRef } from 'react';
-import { MonitorState, MonitorAction, MonitorConfig, SystemMetrics } from './types';
 import { getCPUUsage, cleanupCPU } from './cpuMonitor';
-import { getRAMUsage } from './ramMonitor';
 import { getNetworkStatus, setupNetworkMonitoring, cleanupNetwork } from './networkMonitor';
+import { getRAMUsage } from './ramMonitor';
+import { MonitorState, MonitorAction, MonitorConfig, SystemMetrics } from './types';
 
 const initialState: MonitorState = {
   metrics: {

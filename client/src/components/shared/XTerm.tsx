@@ -1,14 +1,14 @@
 import { Box } from "@chakra-ui/react";
 import styled from "@emotion/styled";
+import { FitAddon } from "@xterm/addon-fit";
+import { Terminal as Terminal_ } from "@xterm/xterm";
 import { useRouter } from "next/router";
 import { useEffect, useRef, useCallback } from "react";
 import { isAndroid } from "react-device-detect";
 import { useDispatch, useSelector } from "react-redux";
-import { Terminal as Terminal_ } from "@xterm/xterm";
-import { FitAddon } from "@xterm/addon-fit";
+import { themeConfigs } from "@/config/theme";
 import { type App } from "@/lib/apps/apps";
 import { executeCommand } from "@/lib/terminal/terminal";
-import { themeConfigs } from "@/config/theme";
 import type { RootState } from "@/store";
 import {
   setActiveDesktopApp as setActiveDesktopAppAction,

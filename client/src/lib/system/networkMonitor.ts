@@ -32,7 +32,7 @@ export function setupNetworkMonitoring() {
 export function cleanupNetwork() {
   if (originalFetch) {
     window.fetch = originalFetch;
-    originalFetch = undefined as any;
+    originalFetch = undefined as unknown as typeof fetch;
   }
   activeRequests = 0;
 }

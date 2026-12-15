@@ -46,9 +46,10 @@ export const DEFAULT_CACHE_DURATION = 10 * 60 * 1000; // 10 minutes
 export const DEFAULT_LOCATION_CACHE_DURATION = 60 * 60 * 1000; // 1 hour
 
 // Utility functions
-export function isValidCoordinates(coords: any): coords is Coordinates {
+export function isValidCoordinates(value: unknown): value is Coordinates {
+  const coords = value as Partial<Coordinates> | null;
   return (
-    coords &&
+    !!coords &&
     typeof coords.lat === 'number' &&
     typeof coords.lon === 'number' &&
     coords.lat >= -90 &&

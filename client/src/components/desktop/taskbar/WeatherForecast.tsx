@@ -1,9 +1,9 @@
 import { VStack, HStack, Text, Image, Divider, Spinner } from "@chakra-ui/react";
 import { format } from "date-fns";
 import { useSelector } from "react-redux";
+import { ForecastItem, WeatherCondition, WeatherDataState } from "@/lib/weather/types";
 import { RootState } from "@/store";
 import { WeatherState } from "@/store/weather";
-import { WeatherDataState } from "@/lib/weather/types";
 
 interface WeatherForecastProps {
   weatherData: WeatherDataState & {
@@ -76,8 +76,17 @@ export function WeatherForecast({ weatherData }: WeatherForecastProps) {
     );
   }
 
+  type DailyForecast = {
+    date: string;
+    day: string;
+    temp_max: number;
+    temp_min: number;
+    weather: WeatherCondition;
+    items: ForecastItem[];
+  };
+
   // Group forecast by day and get daily data
-  const dailyForecast = forecast.list.reduce((acc: any[], item) => {
+  const dailyForecast = forecast.list.reduce((acc: DailyForecast[], item) => {
     const date = format(new Date(item.dt * 1000), 'yyyy-MM-dd');
     const existingDay = acc.find(day => day.date === date);
 

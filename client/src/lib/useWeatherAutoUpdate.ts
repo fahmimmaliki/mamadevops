@@ -1,7 +1,7 @@
 import { useEffect, useRef, useCallback } from 'react';
-import { WeatherDataState } from './weather/types';
-import { useWeatherData } from './useWeatherData';
 import { useLocation } from './useLocation';
+import { useWeatherData } from './useWeatherData';
+import { WeatherDataState } from './weather/types';
 
 interface AutoUpdateOptions {
   enabled?: boolean;
@@ -28,7 +28,6 @@ export function useWeatherAutoUpdate(
 ): AutoUpdateState & {
   startAutoUpdate: () => void;
   stopAutoUpdate: () => void;
-  updateInterval: (interval: number) => void;
   forceUpdate: () => Promise<void>;
 } {
   const {
@@ -101,22 +100,6 @@ export function useWeatherAutoUpdate(
     nextUpdateRef.current = null;
   }, []);
 
-  /**
-   * Update the refresh interval
-   */
-  const updateInterval = useCallback((newInterval: number) => {
-    const wasActive = isActiveRef.current;
-
-    if (wasActive) {
-      stopAutoUpdate();
-    }
-
-    // Update interval and restart if it was active
-    if (wasActive) {
-      setTimeout(() => startAutoUpdate(), 100); // Small delay to ensure cleanup
-    }
-  }, [stopAutoUpdate, startAutoUpdate]);
-
   // Start/stop auto-update based on enabled prop
   useEffect(() => {
     if (enabled && !isActiveRef.current) {
@@ -145,7 +128,6 @@ export function useWeatherAutoUpdate(
     nextUpdate: nextUpdateRef.current,
     startAutoUpdate,
     stopAutoUpdate,
-    updateInterval,
     forceUpdate,
   };
 }

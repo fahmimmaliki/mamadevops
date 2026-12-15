@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import { SearchIcon, CloseIcon } from '@chakra-ui/icons';
 import {
   Box,
   Grid,
@@ -15,12 +15,11 @@ import {
   useColorModeValue,
   IconButton,
   Flex,
-  Spacer,
 } from '@chakra-ui/react';
-import { SearchIcon, CloseIcon } from '@chakra-ui/icons';
+import React, { useState, useMemo } from 'react';
 import { BlogPost, BlogSource } from '@/lib/blog';
-import { BlogPostCard } from './BlogPostCard';
 import { BlogNavigation } from './BlogNavigation';
+import { BlogPostCard } from './BlogPostCard';
 
 export interface BlogListProps {
   posts: BlogPost[];

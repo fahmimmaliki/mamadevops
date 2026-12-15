@@ -1,5 +1,5 @@
-import { useDispatch, useSelector } from "react-redux";
 import { lazy, Suspense } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import type { RootState } from "@/store";
 import { type ModalState, setModal } from "@/store/desktop";
 

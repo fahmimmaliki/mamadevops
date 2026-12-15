@@ -1,14 +1,12 @@
-import React from 'react';
+import { ChevronLeftIcon, ChevronRightIcon } from '@chakra-ui/icons';
 import {
   Box,
-  Flex,
   VStack,
   HStack,
-  Text,
   IconButton,
   useColorModeValue,
 } from '@chakra-ui/react';
-import { ChevronLeftIcon, ChevronRightIcon } from '@chakra-ui/icons';
+import React from 'react';
 
 export interface BlogBookUIProps {
   children: React.ReactNode;
@@ -17,11 +15,6 @@ export interface BlogBookUIProps {
   onSpinePostClick?: (slug: string) => void;
   currentPostSlug?: string;
 }
-
-// Page turn animation styles
-const pageTurnStyles = {
-  animation: 'pageTurn 0.6s ease-in-out',
-};
 
 // Book spine styling
 const BookSpine: React.FC<{
@@ -59,7 +52,7 @@ const BookSpine: React.FC<{
       }}
     >
       <VStack spacing={1} p={2} align="stretch">
-        {posts.map((post, index) => (
+        {posts.map((post) => (
           <Box
             key={post.slug}
             p={2}

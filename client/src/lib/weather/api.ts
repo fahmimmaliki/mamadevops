@@ -18,7 +18,7 @@ const LOCATION_CACHE_DURATION = parseInt(process.env.NEXT_PUBLIC_LOCATION_CACHE_
 const MAX_CACHE_SIZE = 50; // Maximum number of cache entries
 
 // Simple in-memory cache
-const cache = new Map<string, { data: any; timestamp: number }>();
+const cache = new Map<string, { data: unknown; timestamp: number }>();
 
 /**
  * Check if cached data is still valid
@@ -33,7 +33,7 @@ function isCacheValid(timestamp: number, duration: number): boolean {
 function getCachedData<T>(key: string, duration: number): T | null {
   const cached = cache.get(key);
   if (cached && isCacheValid(cached.timestamp, duration)) {
-    return cached.data;
+    return cached.data as T;
   }
   return null;
 }
@@ -41,7 +41,7 @@ function getCachedData<T>(key: string, duration: number): T | null {
 /**
  * Set cached data with size limit
  */
-function setCachedData(key: string, data: any): void {
+function setCachedData(key: string, data: unknown): void {
   // If cache is at max size, remove oldest entry
   if (cache.size >= MAX_CACHE_SIZE) {
     const firstKey = cache.keys().next().value;

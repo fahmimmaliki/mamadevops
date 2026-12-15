@@ -2,10 +2,10 @@ import { VStack, Text, Switch, FormControl, FormLabel, Divider, Box, Select } fr
 import { useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { AppLayout } from "@/components/desktop/apps/layout/AppLayout";
-import { RootState } from "@/store";
-import { setWeatherWidgetEnabled, setSystemMonitorEnabled, setTheme, type ThemeType } from "@/store/settings";
-import { setActiveDesktopApp } from "@/store/desktop";
 import type { App } from "@/lib/apps/apps";
+import { RootState } from "@/store";
+import { setActiveDesktopApp } from "@/store/desktop";
+import { setWeatherWidgetEnabled, setSystemMonitorEnabled, setTheme, type ThemeType } from "@/store/settings";
 
 export function AppSettings() {
   const dispatch = useDispatch();

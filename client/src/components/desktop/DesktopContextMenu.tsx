@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useColorModeValue } from "@chakra-ui/react";
 import type { RootState } from "@/store";
 import { setDesktopBackground, setTheme, type ThemeType } from "@/store/settings";
 
@@ -44,7 +43,6 @@ export function DesktopContextMenu({ isOpen, onClose, position }: DesktopContext
   const headerBg = "#f8f8f8"; // Light gray header
   const headerBorder = "#e0e0e0"; // Light gray header border
   const headerText = "#333333"; // Dark gray header text
-  const menuText = "#000000"; // Always black text for maximum contrast
   const itemHoverBg = "#e6f3ff"; // Light blue hover
   const checkmarkColor = "#0078d4"; // Blue checkmark
 
@@ -142,7 +140,7 @@ export function DesktopContextMenu({ isOpen, onClose, position }: DesktopContext
       >
         Change Desktop Background
       </div>
-      {backgroundOptions.map((option, index) => (
+      {backgroundOptions.map((option) => (
         <div
           key={option.path}
           onClick={() => handleBackgroundChange(option.path)}
@@ -185,7 +183,7 @@ export function DesktopContextMenu({ isOpen, onClose, position }: DesktopContext
       >
         Change Theme
       </div>
-      {themeOptions.map((option, index) => (
+      {themeOptions.map((option) => (
         <div
           key={option.value}
           onClick={() => handleThemeChange(option.value)}

@@ -3,11 +3,11 @@ import { useCallback, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { AppLayout } from "@/components/desktop/apps/layout/AppLayout";
 import { Terminal } from "@/components/shared/Terminal";
-import type { App } from "@/lib/apps/apps";
 import { themeConfigs } from "@/config/theme";
-import type { RootState } from "@/store";
+import type { App } from "@/lib/apps/apps";
 import useDelayRenderOnTouchDevice from "@/lib/useDelayRenderOnTouchDevice";
 import useIsTouchDevice from "@/lib/useIsTouchDevice";
+import type { RootState } from "@/store";
 import {
   setActiveDesktopApp as setActiveDesktopAppAction,
   SetActiveDesktopAppAction,

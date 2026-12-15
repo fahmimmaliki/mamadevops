@@ -15,9 +15,11 @@ export function TaskbarAppMenuButton() {
   const handleClick = useCallback(() => {
     dispatch(setFocusedDesktopApp("DesktopMainView"));
 
-    taskbarMenu === "AppMenu"
-      ? dispatch(setTaskbarMenu())
-      : dispatch(setTaskbarMenu("AppMenu"));
+    if (taskbarMenu === "AppMenu") {
+      dispatch(setTaskbarMenu());
+    } else {
+      dispatch(setTaskbarMenu("AppMenu"));
+    }
   }, [dispatch, taskbarMenu]);
 
   return (

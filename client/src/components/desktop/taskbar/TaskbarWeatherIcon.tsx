@@ -1,11 +1,11 @@
 import { Divider, Flex, Text, Image } from "@chakra-ui/react";
 import { useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { useWeatherDataWithLocation } from "@/lib/useWeatherData";
 import { RootState } from "@/store";
+import { SettingsState } from "@/store/settings";
 import { TaskbarState, setTaskbarMenu } from "@/store/taskbar";
 import { WeatherState } from "@/store/weather";
-import { SettingsState } from "@/store/settings";
-import { useWeatherDataWithLocation } from "@/lib/useWeatherData";
 
 export function TaskbarWeatherIcon() {
   const dispatch = useDispatch();
@@ -22,7 +22,7 @@ export function TaskbarWeatherIcon() {
     (state) => state.settings.weatherWidgetEnabled
   );
 
-  const { current, loading, error } = useWeatherDataWithLocation();
+  const { current, loading } = useWeatherDataWithLocation();
 
   const handleClick = useCallback(() => {
     if (taskbarMenu === "WeatherWidget") {

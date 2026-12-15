@@ -1,5 +1,5 @@
 // 1. Import `extendTheme`
-import { extendTheme, ThemeConfig } from "@chakra-ui/react";
+import { extendTheme } from "@chakra-ui/react";
 
 // Accessible and unique theme configurations with high contrast
 export const themeConfigs = {
