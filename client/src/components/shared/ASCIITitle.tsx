@@ -1,5 +1,4 @@
 import { Box } from "@chakra-ui/react";
-import { useEffect, useState } from "react";
 
 const mamadevopsCom = String.raw`
 |"  \    /"  |     /""\     |"  \    /"  |     /""\     |"      "\  /"     "||"  \    /"  |/    " \  |   __ "\  /"       ) 
@@ -11,29 +10,10 @@ const mamadevopsCom = String.raw`
 
 `;
 
-const fmalikiCom = String.raw`
-|"  \    /"  |     /""\     |"  \    /"  |     /""\     |"      "\  /"     "||"  \    /"  |/    " \  |   __ "\  /"       ) 
- \   \  //   |    /    \     \   \  //   |    /    \    (.  ___  :)(: ______) \   \  //  /// ____  \ (. |__) :)(:   \___/  
- /\\  \/.    |   /' /\  \    /\\  \/.    |   /' /\  \   |: \   ) || \/    |    \\  \/. .//  /    ) :)|:  ____/  \___  \    
-|: \.        |  //  __'  \  |: \.        |  //  __'  \  (| (___\ || // ___)_    \.    //(: (____/ // (|  /       __/  \\   
-|.  \    /:  | /   /  \\  \ |.  \    /:  | /   /  \\  \ |:       :)(:      "|    \\   /  \        / /|__/ \     /" \   :)  
-|___|\__/|___|(___/    \___)|___|\__/|___|(___/    \___)(________/  \_______)     \__/    \"_____/ (_______)   (_______/                                                                              
-`;
-
 export function ASCIITitle() {
-  const [title, setTitle] = useState("");
-
-  useEffect(() => {
-    const tmp = window.location.host.includes("fahru.me")
-      ? fmalikiCom
-      : mamadevopsCom;
-
-    setTitle(tmp);
-  }, []);
-
   return (
     <Box as="pre" fontSize={{ base: "4px", sm: "6px", md: "11px" }}>
-      {title}
+      {mamadevopsCom}
     </Box>
   );
 }
