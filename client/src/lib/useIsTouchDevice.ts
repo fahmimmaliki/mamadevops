@@ -1,69 +1,19 @@
-// https://stackoverflow.com/a/61519537/5835100
+import { useSyncExternalStore } from "react";
 
-import { useEffect, useState } from "react";
+// Primary input is a finger (phones, tablets). Touchscreen laptops have a
+// mouse/trackpad as primary input, so they get the desktop view.
+const TOUCH_QUERY = "(hover: none) and (pointer: coarse)";
 
-function isTouchDevice() {
-  if (typeof window === "undefined") return false;
-
-  const prefixes = " -webkit- -mox- -o- -ms- ".split(" ");
-  function mq(query) {
-    return typeof window !== "undefined" && window.matchMedia(query).matches;
-  }
-
-  if (
-    "ontouchstart" in window ||
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
-    (window?.DocumentTouch && document instanceof DocumentTouch)
-  )
-    return true;
-
-  const query = ["(", prefixes.join("touch-enabled),("), "heartz", ")"].join(
-    ""
-  );
-
-  return mq(query);
+function subscribe(onChange: () => void) {
+  const mql = window.matchMedia(TOUCH_QUERY);
+  mql.addEventListener("change", onChange);
+  return () => mql.removeEventListener("change", onChange);
 }
 
+const getSnapshot = () => window.matchMedia(TOUCH_QUERY).matches;
+// Server render and hydration assume desktop; React re-checks right after.
+const getServerSnapshot = () => false;
+
 export default function useIsTouchDevice() {
-  const isTouchLS =
-    typeof window === "undefined"
-      ? null
-      : localStorage.getItem("isTouchDevice");
-  const [isTouch, setIsTouch] = useState(false);
-
-  useEffect(() => {
-    if (isTouchLS === "" || isTouchLS === null) {
-      const {
-        isAndroid,
-        isIPad13,
-        isIPhone13,
-        isWinPhone,
-        isMobileSafari,
-        isTablet,
-        // eslint-disable-next-line @typescript-eslint/no-var-requires
-      } = require("react-device-detect");
-      const newIsTouch =
-        isAndroid ||
-        isIPad13 ||
-        isIPhone13 ||
-        isWinPhone ||
-        isMobileSafari ||
-        isTablet ||
-        isTouchDevice();
-      setIsTouch(newIsTouch);
-
-      localStorage.setItem("isTouchDevice", newIsTouch);
-    }
-  }, [isTouch, isTouchLS]);
-
-  if (isTouchLS === "" || isTouchLS === null) {
-    return isTouch;
-  } else {
-    if (isTouchLS === "false") {
-      return false;
-    } else {
-      return true;
-    }
-  }
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
