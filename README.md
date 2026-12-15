@@ -6,13 +6,7 @@ MAMADEVOPS SITE is a comprehensive desktop-like web application featuring a blog
 
 ## Weather API
 
-This project uses [OpenWeatherMap](https://openweathermap.org/) for weather data. OpenWeatherMap provides:
-
-- Current weather conditions
-- 5-day weather forecast
-- Global coverage
-- High accuracy weather data
-- Free tier available with API key
+This project uses [Open-Meteo](https://open-meteo.com/) for weather data: free for non-commercial use, global coverage, and **no API key needed**. Location comes from IP geolocation via [ipapi.co](https://ipapi.co/).
 
 ### Weather Features
 
@@ -24,13 +18,7 @@ This project uses [OpenWeatherMap](https://openweathermap.org/) for weather data
 
 ### Configuration
 
-Get your free API key from [OpenWeatherMap](https://openweathermap.org/api) and add it to your `.env.local` file:
-
-```env
-NEXT_PUBLIC_OPENWEATHER_API_KEY=your_api_key_here
-```
-
-Weather update intervals can be configured via environment variables:
+No setup is required. Optionally, update intervals can be configured via environment variables:
 
 - `NEXT_PUBLIC_WEATHER_UPDATE_INTERVAL`: Update interval in milliseconds (default: 600000 = 10 minutes)
 - `NEXT_PUBLIC_LOCATION_CACHE_DURATION`: Location cache duration in milliseconds (default: 3600000 = 1 hour)

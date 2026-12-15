@@ -1,6 +1,6 @@
 # Weather API Integration
 
-This module provides a complete weather API integration using OpenWeatherMap API with React hooks for easy consumption in Next.js applications.
+This module provides weather data from [Open-Meteo](https://open-meteo.com/) (free, no API key) with React hooks for easy consumption in Next.js applications. Responses are mapped into OpenWeatherMap-style shapes, and icons use OpenWeatherMap's public icon images.
 
 ## Features
 
@@ -18,13 +18,7 @@ This module provides a complete weather API integration using OpenWeatherMap API
 
 ### 1. Environment Variables
 
-Create a `.env.local` file in your project root and add your OpenWeatherMap API key:
-
-```bash
-NEXT_PUBLIC_WEATHER_API_KEY=your_api_key_here
-```
-
-Get your API key from [OpenWeatherMap](https://openweathermap.org/api).
+None required. See [Configuration](#configuration) for optional intervals.
 
 ### 2. Installation
 
@@ -239,7 +233,6 @@ All TypeScript types are exported from the main module:
 
 ### Environment Variables
 
-- `NEXT_PUBLIC_WEATHER_API_KEY` - Your OpenWeatherMap API key (required)
 - `NEXT_PUBLIC_WEATHER_UPDATE_INTERVAL` - Auto-update interval in milliseconds (optional, default: 600000ms)
 - `NEXT_PUBLIC_LOCATION_CACHE_DURATION` - Location cache duration in milliseconds (optional, default: 3600000ms)
 
@@ -247,7 +240,8 @@ All TypeScript types are exported from the main module:
 
 The module includes intelligent caching:
 - Weather data: 10 minutes (configurable)
-- Location data: 1 hour (configurable)
+- Location data: 1 hour (configurable), also kept in localStorage across reloads
+- Concurrent requests for the same data share one network call
 - Automatic cache invalidation
 - Cache statistics available via `getCacheStats()`
 
@@ -257,15 +251,13 @@ All hooks include comprehensive error handling:
 - API errors are caught and returned as `error` strings
 - Loading states are properly managed
 - Network failures are handled gracefully
-- Invalid API keys are detected and reported
 
 ## Best Practices
 
-1. **Always check for API key** before making requests
-2. **Handle loading states** in your UI
-3. **Display user-friendly error messages**
-4. **Use auto-update sparingly** to avoid excessive API calls
-5. **Cache location data** to improve user experience
+1. **Handle loading states** in your UI
+2. **Display user-friendly error messages**
+3. **Use auto-update sparingly** to avoid excessive API calls
+4. **Cache location data** to improve user experience
 6. **Validate coordinates** before making API calls
 
 ## Examples
