@@ -56,21 +56,33 @@ function setCachedData(key: string, data: any): void {
 /**
  * Generic API fetch function with error handling
  */
-async function fetchWithErrorHandling<T>(
+// Callers that ask for the same key at the same time share one request
+// (e.g. the taskbar icon and the weather widget both load on mount).
+const inFlight = new Map<string, Promise<ApiResponse<unknown>>>();
+
+function fetchWithErrorHandling<T>(
   url: string,
   cacheKey?: string,
   cacheDuration: number = CACHE_DURATION
 ): Promise<ApiResponse<T>> {
-  try {
-
-    // Check cache first
-    if (cacheKey) {
-      const cachedData = getCachedData<T>(cacheKey, cacheDuration);
-      if (cachedData) {
-        return { data: cachedData, error: null, loading: false };
-      }
+  if (cacheKey) {
+    const cachedData = getCachedData<T>(cacheKey, cacheDuration);
+    if (cachedData) {
+      return Promise.resolve({ data: cachedData, error: null, loading: false });
     }
+    const pending = inFlight.get(cacheKey);
+    if (pending) {
+      return pending as Promise<ApiResponse<T>>;
+    }
+    const request = fetchFromNetwork<T>(url, cacheKey).finally(() => inFlight.delete(cacheKey));
+    inFlight.set(cacheKey, request);
+    return request;
+  }
+  return fetchFromNetwork<T>(url);
+}
 
+async function fetchFromNetwork<T>(url: string, cacheKey?: string): Promise<ApiResponse<T>> {
+  try {
     const response = await fetch(url);
 
     if (!response.ok) {
@@ -146,9 +158,6 @@ interface OpenMeteoResponse {
   };
 }
 
-// One request feeds both current weather and the forecast.
-const inFlight = new Map<string, Promise<ApiResponse<OpenMeteoResponse>>>();
-
 function fetchOpenMeteo({ lat, lon }: Coordinates): Promise<ApiResponse<OpenMeteoResponse>> {
   const url =
     `${WEATHER_BASE_URL}?latitude=${lat}&longitude=${lon}` +
@@ -156,13 +165,8 @@ function fetchOpenMeteo({ lat, lon }: Coordinates): Promise<ApiResponse<OpenMete
     '&daily=weather_code,temperature_2m_max,temperature_2m_min' +
     '&wind_speed_unit=ms&timezone=auto&forecast_days=5';
   const cacheKey = `open_meteo_${lat}_${lon}`;
-  if (!inFlight.has(cacheKey)) {
-    inFlight.set(
-      cacheKey,
-      fetchWithErrorHandling<OpenMeteoResponse>(url, cacheKey).finally(() => inFlight.delete(cacheKey))
-    );
-  }
-  return inFlight.get(cacheKey)!;
+  // current weather and forecast share this one request
+  return fetchWithErrorHandling<OpenMeteoResponse>(url, cacheKey);
 }
 
 export function toCurrentWeather(data: OpenMeteoResponse, name: string): CurrentWeather {
@@ -230,11 +234,30 @@ export async function fetchWeatherForecast(
  */
 export async function fetchUserLocation(): Promise<ApiResponse<LocationData>> {
   const cacheKey = 'user_location';
-  return fetchWithErrorHandling<LocationData>(
+  // ipapi.co's free tier is rate limited, so keep the location across reloads too
+  try {
+    const saved = JSON.parse(localStorage.getItem(cacheKey) ?? 'null');
+    if (saved && isCacheValid(saved.timestamp, LOCATION_CACHE_DURATION)) {
+      cache.set(cacheKey, saved);
+      return { data: saved.data, error: null, loading: false };
+    }
+  } catch {
+    // unreadable entry or no localStorage: fall through to the network
+  }
+
+  const response = await fetchWithErrorHandling<LocationData>(
     LOCATION_API_URL,
     cacheKey,
     LOCATION_CACHE_DURATION
   );
+  if (response.data) {
+    try {
+      localStorage.setItem(cacheKey, JSON.stringify({ data: response.data, timestamp: Date.now() }));
+    } catch {
+      // storage full or blocked: the in-memory cache still works
+    }
+  }
+  return response;
 }
 
 async function geocodeCity(

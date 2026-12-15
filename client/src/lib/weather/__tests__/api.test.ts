@@ -40,3 +40,42 @@ describe('Open-Meteo mapping', () => {
     expect(list[0].main).toEqual({ temp_min: 24, temp_max: 30 });
   });
 });
+
+describe('location fetching', () => {
+  const location = { city: 'Bandung', latitude: -6.9, longitude: 107.6 };
+
+  function loadApi() {
+    let api!: typeof import('../api');
+    jest.isolateModules(() => {
+      api = require('../api');
+    });
+    return api;
+  }
+
+  beforeEach(() => {
+    localStorage.clear();
+    global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => location }) as jest.Mock;
+  });
+
+  it('shares one request between concurrent callers', async () => {
+    const api = loadApi();
+    const [a, b] = await Promise.all([api.fetchUserLocation(), api.fetchUserLocation()]);
+    expect(global.fetch).toHaveBeenCalledTimes(1);
+    expect(a.data).toEqual(location);
+    expect(b.data).toEqual(location);
+  });
+
+  it('reuses the saved location after a reload', async () => {
+    await loadApi().fetchUserLocation();
+    const reloaded = loadApi();
+    const result = await reloaded.fetchUserLocation();
+    expect(global.fetch).toHaveBeenCalledTimes(1);
+    expect(result.data).toEqual(location);
+  });
+
+  it('fetches again once the saved location is older than an hour', async () => {
+    localStorage.setItem('user_location', JSON.stringify({ data: location, timestamp: Date.now() - 2 * 3600 * 1000 }));
+    await loadApi().fetchUserLocation();
+    expect(global.fetch).toHaveBeenCalledTimes(1);
+  });
+});
