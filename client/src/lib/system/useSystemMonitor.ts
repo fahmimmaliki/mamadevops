@@ -105,9 +105,16 @@ export function useSystemMonitor(config?: Partial<MonitorConfig>) {
     }
   }, [state.config.enabled]);
 
+  // Unmount cleanup: stopMonitoring() would see the stale initial state
+  // (isMonitoring false) and leak the interval, so clean up directly.
   useEffect(() => {
     return () => {
-      stopMonitoring();
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+      cleanupNetwork();
+      cleanupCPU();
     };
   }, []);
 

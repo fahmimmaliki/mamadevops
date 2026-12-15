@@ -1,3 +1,4 @@
+import Head from "next/head";
 import { useDispatch } from "react-redux";
 import { AppLayout } from "@/components/desktop/apps/layout/AppLayout";
 import { setActiveDesktopApp } from "@/store/desktop";
@@ -8,6 +9,10 @@ export const AppGuestBook = () => {
 
   return (
     <AppLayout onClose={onClose} title="Guest Book">
+      {/* book fonts load only when this app opens, not on every page */}
+      <Head>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Crimson+Text:400,700,900,400italic,700italic,900italic|Playfair+Display:400,700,900,400italic,700italic,900italic|Rock+Salt:400&display=swap" />
+      </Head>
       <div id="wrapper">
         <div id="container">
           <section className="open-book">

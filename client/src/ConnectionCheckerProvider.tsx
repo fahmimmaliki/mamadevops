@@ -1,27 +1,24 @@
 import { type PropsWithChildren, useEffect } from "react";
 import { useDispatch } from "react-redux";
-import { serverReachable } from "@/lib/serverReachable";
-import useIsTouchDevice from "@/lib/useIsTouchDevice";
 import { setServerReachable } from "@/store/connection";
 
 export default function ConnectionCheckerProvider({
   children,
 }: PropsWithChildren<Record<string, unknown>>) {
   const dispatch = useDispatch();
-  const isTouchDevice = useIsTouchDevice();
 
+  // Browser online/offline events instead of polling the server with a
+  // synchronous XHR every 5s, which froze the UI while each request ran.
   useEffect(() => {
-    const intervalID = !isTouchDevice
-      ? window.setInterval(() => {
-          const isServerReachable = serverReachable();
-          dispatch(setServerReachable(isServerReachable));
-        }, 5000)
-      : undefined;
-
+    const update = () => dispatch(setServerReachable(navigator.onLine));
+    update();
+    window.addEventListener("online", update);
+    window.addEventListener("offline", update);
     return () => {
-      window.clearInterval(intervalID);
+      window.removeEventListener("online", update);
+      window.removeEventListener("offline", update);
     };
-  }, [dispatch, isTouchDevice]);
+  }, [dispatch]);
 
   return <>{children}</>;
 }
