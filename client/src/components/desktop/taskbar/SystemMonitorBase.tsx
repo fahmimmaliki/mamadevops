@@ -20,12 +20,12 @@ export function SystemMonitorBase({
   const percentage = maxValue > 0 ? (value / maxValue) * 100 : 0;
 
   return (
-    <Box p={3} borderRadius="md" bg="gray.50" minW={{ base: "100%", md: "200px" }}>
+    <Box p={3} borderRadius="md" bg="background" minW={{ base: "100%", md: "200px" }}>
       <Flex justify="space-between" align="center" mb={2}>
-        <Text fontSize="sm" fontWeight="medium" color="gray.700">
+        <Text fontSize="sm" fontWeight="medium" color="textSecondary">
           {label}
         </Text>
-        <Text fontSize="sm" color="gray.600">
+        <Text fontSize="sm" color="textSecondary">
           {showPercentage ? `${Math.round(percentage)}%` : `${value}${unit}`}
         </Text>
       </Flex>
@@ -36,7 +36,7 @@ export function SystemMonitorBase({
         borderRadius="sm"
       />
       {!showPercentage && (
-        <Text fontSize="xs" color="gray.500" mt={1}>
+        <Text fontSize="xs" color="textSecondary" mt={1}>
           {value} {unit}
         </Text>
       )}

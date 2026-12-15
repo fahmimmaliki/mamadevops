@@ -19,12 +19,12 @@ export function WeatherSettings() {
       <Divider />
 
       <VStack spacing={2} align="stretch">
-        <Text fontSize="md" fontWeight="semibold" color="debian.500">
+        <Text fontSize="md" fontWeight="semibold" color="text">
           Settings
         </Text>
 
         <HStack justify="space-between" align="center">
-          <Text fontSize="sm" color="gray.700">
+          <Text fontSize="sm" color="textSecondary">
             Temperature Units
           </Text>
 
@@ -40,7 +40,7 @@ export function WeatherSettings() {
           </Button>
         </HStack>
 
-        <Text fontSize="xs" color="gray.500" textAlign="center">
+        <Text fontSize="xs" color="textSecondary" textAlign="center">
           Click to toggle between Celsius and Fahrenheit
         </Text>
       </VStack>

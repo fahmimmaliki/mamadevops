@@ -24,10 +24,10 @@ export function RAMMonitor({ used, total, usage }: RAMMonitorProps) {
         colorScheme="blue"
       />
       <Flex justify="space-between" mt={1}>
-        <Text fontSize="xs" color="gray.500">
+        <Text fontSize="xs" color="textSecondary">
           {formatMemory(used)} used
         </Text>
-        <Text fontSize="xs" color="gray.500">
+        <Text fontSize="xs" color="textSecondary">
           {formatMemory(total)} total
         </Text>
       </Flex>

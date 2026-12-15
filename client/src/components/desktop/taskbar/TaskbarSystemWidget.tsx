@@ -37,20 +37,20 @@ export function TaskbarSystemWidget() {
         left={{ base: 0, md: "auto" }}
         zIndex={zIndex.timeWidget + 1}
         flexDir="column"
-        bgColor="white"
+        bgColor="surface"
         userSelect="none"
         borderRadius="md"
         boxShadow="lg"
         border="1px solid"
-        borderColor="gray.200"
+        borderColor="border"
         minW={{ base: "100vw", md: "320px" }}
         maxW={{ base: "100vw", md: "400px" }}
         p={4}
         mx={{ base: 2, md: 0 }}
         h="200px"
       >
-        <Spinner size="lg" color="debian.500" />
-        <Text mt={2} color="gray.500">Loading system monitor...</Text>
+        <Spinner size="lg" color="text" />
+        <Text mt={2} color="textSecondary">Loading system monitor...</Text>
       </Center>
     );
   }
@@ -63,12 +63,12 @@ export function TaskbarSystemWidget() {
       left={{ base: 0, md: "auto" }}
       zIndex={zIndex.timeWidget + 1}
       flexDir="column"
-      bgColor="white"
+      bgColor="surface"
       userSelect="none"
       borderRadius="md"
       boxShadow="lg"
       border="1px solid"
-      borderColor="gray.200"
+      borderColor="border"
       maxH="80vh"
       overflowY="auto"
       minW={{ base: "100vw", md: "320px" }}
@@ -76,16 +76,16 @@ export function TaskbarSystemWidget() {
       p={4}
       mx={{ base: 2, md: 0 }}
     >
-      <Text fontSize="lg" fontWeight="bold" mb={3} color="debian.500">
+      <Text fontSize="lg" fontWeight="bold" mb={3} color="text">
         System Monitor
       </Text>
 
       <VStack spacing={3} align="stretch">
-        <Suspense fallback={<Text fontSize="sm" color="gray.500">Loading CPU monitor...</Text>}>
+        <Suspense fallback={<Text fontSize="sm" color="textSecondary">Loading CPU monitor...</Text>}>
           <CPUMonitor usage={metrics.cpu.usage} cores={metrics.cpu.cores} />
         </Suspense>
         <Divider />
-        <Suspense fallback={<Text fontSize="sm" color="gray.500">Loading RAM monitor...</Text>}>
+        <Suspense fallback={<Text fontSize="sm" color="textSecondary">Loading RAM monitor...</Text>}>
           <RAMMonitor
             used={metrics.ram.used}
             total={metrics.ram.total}
@@ -93,7 +93,7 @@ export function TaskbarSystemWidget() {
           />
         </Suspense>
         <Divider />
-        <Suspense fallback={<Text fontSize="sm" color="gray.500">Loading Network monitor...</Text>}>
+        <Suspense fallback={<Text fontSize="sm" color="textSecondary">Loading Network monitor...</Text>}>
           <NetworkMonitor
             online={metrics.network.online}
             requests={metrics.network.requests}
@@ -103,7 +103,7 @@ export function TaskbarSystemWidget() {
       </VStack>
 
       {error && (
-        <Text fontSize="sm" color="red.500" mt={3}>
+        <Text fontSize="sm" color="error" mt={3}>
           Error: {error}
         </Text>
       )}

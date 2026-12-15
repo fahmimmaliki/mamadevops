@@ -36,8 +36,8 @@ export function WeatherCurrent({ weatherData }: WeatherCurrentProps) {
   if (loading || locationLoading) {
     return (
       <Flex p={4} justify="center" align="center">
-        <Spinner size="sm" color="debian.500" />
-        <Text ml={2} color="debian.500">
+        <Spinner size="sm" color="text" />
+        <Text ml={2} color="text">
           {locationLoading ? "Detecting location..." : "Loading weather..."}
         </Text>
       </Flex>
@@ -47,7 +47,7 @@ export function WeatherCurrent({ weatherData }: WeatherCurrentProps) {
   if (error || locationError) {
     return (
       <Flex p={4} justify="center" align="center">
-        <Text color="red.500" fontSize="sm">
+        <Text color="error" fontSize="sm">
           {locationError || "Failed to load weather"}
         </Text>
       </Flex>
@@ -57,7 +57,7 @@ export function WeatherCurrent({ weatherData }: WeatherCurrentProps) {
   if (!current) {
     return (
       <Flex p={4} justify="center" align="center">
-        <Text color="gray.500" fontSize="sm">No weather data</Text>
+        <Text color="textSecondary" fontSize="sm">No weather data</Text>
       </Flex>
     );
   }
@@ -66,10 +66,10 @@ export function WeatherCurrent({ weatherData }: WeatherCurrentProps) {
     <VStack spacing={2} p={4} align="stretch">
       <HStack justify="space-between" align="center">
         <VStack align="start" spacing={0}>
-          <Text fontSize={{ base: "xl", md: "2xl" }} fontWeight="bold" color="debian.500">
+          <Text fontSize={{ base: "xl", md: "2xl" }} fontWeight="bold" color="text">
             {current.name}
           </Text>
-          <Text fontSize="sm" color="gray.600">
+          <Text fontSize="sm" color="textSecondary">
             {current.weather[0].description}
           </Text>
         </VStack>
@@ -86,19 +86,19 @@ export function WeatherCurrent({ weatherData }: WeatherCurrentProps) {
           <Text fontSize={{ base: "2xl", md: "3xl" }} fontWeight="bold">
             {Math.round(convertTemperature(current.main.temp))}{getUnitSymbol()}
           </Text>
-          <Text fontSize="sm" color="gray.600">
+          <Text fontSize="sm" color="textSecondary">
             Feels like {Math.round(convertTemperature(current.main.feels_like))}{getUnitSymbol()}
           </Text>
         </VStack>
 
         <VStack align="end" spacing={1}>
-          <Text fontSize="sm" color="gray.600">
+          <Text fontSize="sm" color="textSecondary">
             H: {Math.round(convertTemperature(current.main.temp_max))}{getUnitSymbol()} L: {Math.round(convertTemperature(current.main.temp_min))}{getUnitSymbol()}
           </Text>
-          <Text fontSize="sm" color="gray.600">
+          <Text fontSize="sm" color="textSecondary">
             Humidity: {current.main.humidity}%
           </Text>
-          <Text fontSize="sm" color="gray.600">
+          <Text fontSize="sm" color="textSecondary">
             Wind: {units === 'imperial' ? `${Math.round(current.wind.speed * 2.237)} mph` : `${current.wind.speed} m/s`}
           </Text>
         </VStack>

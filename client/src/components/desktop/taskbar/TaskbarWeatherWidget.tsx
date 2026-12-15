@@ -31,19 +31,19 @@ export function TaskbarWeatherWidget() {
 
   return (
     <Flex
-      color="debian.500"
+      color="text"
       pos="absolute"
       top={taskbarMenu === "WeatherWidget" ? height.taskbar : "-100vh"}
       right={0}
       left={{ base: 0, md: "auto" }}
       zIndex={zIndex.timeWidget}
       flexDir="column"
-      bgColor="white"
+      bgColor="surface"
       userSelect="none"
       borderRadius="md"
       boxShadow="lg"
       border="1px solid"
-      borderColor="gray.200"
+      borderColor="border"
       maxH="80vh"
       overflowY="auto"
       minW={{ base: "100vw", md: "320px" }}

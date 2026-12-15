@@ -37,12 +37,12 @@ export function WeatherForecast({ weatherData }: WeatherForecastProps) {
   if (loading || locationLoading) {
     return (
       <VStack spacing={2} p={4} align="stretch">
-        <Text fontSize="lg" fontWeight="semibold" color="debian.500">
+        <Text fontSize="lg" fontWeight="semibold" color="text">
           5-Day Forecast
         </Text>
         <HStack justify="center" py={4}>
-          <Spinner size="sm" color="debian.500" />
-          <Text ml={2} color="debian.500">
+          <Spinner size="sm" color="text" />
+          <Text ml={2} color="text">
             {locationLoading ? "Detecting location..." : "Loading forecast..."}
           </Text>
         </HStack>
@@ -53,10 +53,10 @@ export function WeatherForecast({ weatherData }: WeatherForecastProps) {
   if (error || locationError) {
     return (
       <VStack spacing={2} p={4} align="stretch">
-        <Text fontSize="lg" fontWeight="semibold" color="debian.500">
+        <Text fontSize="lg" fontWeight="semibold" color="text">
           5-Day Forecast
         </Text>
-        <Text color="red.500" fontSize="sm" textAlign="center" py={2}>
+        <Text color="error" fontSize="sm" textAlign="center" py={2}>
           {locationError || "Failed to load forecast"}
         </Text>
       </VStack>
@@ -66,10 +66,10 @@ export function WeatherForecast({ weatherData }: WeatherForecastProps) {
   if (!forecast || !forecast.list) {
     return (
       <VStack spacing={2} p={4} align="stretch">
-        <Text fontSize="lg" fontWeight="semibold" color="debian.500">
+        <Text fontSize="lg" fontWeight="semibold" color="text">
           5-Day Forecast
         </Text>
-        <Text color="gray.500" fontSize="sm" textAlign="center" py={2}>
+        <Text color="textSecondary" fontSize="sm" textAlign="center" py={2}>
           No forecast data
         </Text>
       </VStack>
@@ -101,7 +101,7 @@ export function WeatherForecast({ weatherData }: WeatherForecastProps) {
 
   return (
     <VStack spacing={3} p={4} align="stretch">
-      <Text fontSize="lg" fontWeight="semibold" color="debian.500">
+      <Text fontSize="lg" fontWeight="semibold" color="text">
         5-Day Forecast
       </Text>
 
@@ -121,7 +121,7 @@ export function WeatherForecast({ weatherData }: WeatherForecastProps) {
                 boxSize={{ base: "24px", md: "32px" }}
                 objectFit="contain"
               />
-              <Text fontSize="sm" color="gray.600" textAlign="center">
+              <Text fontSize="sm" color="textSecondary" textAlign="center">
                 {day.weather.description}
               </Text>
             </HStack>
@@ -130,7 +130,7 @@ export function WeatherForecast({ weatherData }: WeatherForecastProps) {
               <Text fontSize="sm" fontWeight="medium">
                 {Math.round(convertTemperature(day.temp_max))}{getUnitSymbol()}
               </Text>
-              <Text fontSize="sm" color="gray.500">
+              <Text fontSize="sm" color="textSecondary">
                 {Math.round(convertTemperature(day.temp_min))}{getUnitSymbol()}
               </Text>
             </HStack>
