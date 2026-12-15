@@ -42,6 +42,15 @@ export function TaskbarAppSimpleClock() {
       cursor="pointer"
       userSelect="none"
       onClick={handleClick}
+      role="button"
+      tabIndex={0}
+      aria-label="Clock and calendar"
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleClick();
+        }
+      }}
     >
       <Divider orientation="vertical" mx={4} />
       <Text display="inline">{format(parseISO(currentTime), "HH")}</Text>

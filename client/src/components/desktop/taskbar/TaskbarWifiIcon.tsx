@@ -45,7 +45,7 @@ export function TaskbarWifiIcon() {
       >
         <PopoverTrigger>
           <IconButton
-            aria-label="button"
+            aria-label={serverReachable ? "Connection: online" : "Connection: offline"}
             bgColor="transparent"
             minWidth="20px"
             _hover={{ bgColor: "transparent" }}

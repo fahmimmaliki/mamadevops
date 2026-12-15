@@ -56,6 +56,16 @@ export function DesktopIcon({
       onClick={onClick}
       onDragStart={onClick}
       className={className.desktopIcon}
+      role="button"
+      tabIndex={0}
+      aria-label={title}
+      // Enter/Space opens the app, matching double-click (single tap on touch view)
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          (onDoubleClick ?? onClick)?.();
+        }
+      }}
     >
       <Flex
         w="70px"
@@ -69,6 +79,7 @@ export function DesktopIcon({
         backgroundSize="100%"
         backgroundRepeat="no-repeat"
         className={className.desktopIcon}
+        aria-hidden="true"
       />
       <Text
         fontSize="12px"

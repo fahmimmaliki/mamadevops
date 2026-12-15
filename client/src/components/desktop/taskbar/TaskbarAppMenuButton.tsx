@@ -29,13 +29,23 @@ export function TaskbarAppMenuButton() {
         justifyContent="space-between"
         onClick={handleClick}
         bgColor={taskbarMenu === "AppMenu" ? "secondary" : "primary"}
+        role="button"
+        tabIndex={0}
+        aria-label="Applications menu"
+        aria-expanded={taskbarMenu === "AppMenu"}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleClick();
+          }
+        }}
       >
         <Image
           src="/icons/app-other.png"
           w="2.18rem"
           h="1.55rem"
           pr={2}
-          alt="Application List"
+          alt=""
         />
         <Text fontSize="15px" mr={2} userSelect="none">
           Applications
